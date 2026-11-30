@@ -196,4 +196,4 @@ The model does not remember. Your framework must.
 
 ---
 
-*K9-AIF is an open-source framework for building governed agentic AI applications. [Framework documentation](https://pydocs.k9x.ai/starthere/) | [k9x.ai](https://k9x.ai)*
+*K9-AIF is an open-source framework for building governed agentic AI applications. [Framework documentation](https://k9x.ai/start-here/) | [k9x.ai](https://k9x.ai)*
