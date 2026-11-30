@@ -200,6 +200,6 @@ But in real systems, the challenge is not intelligence — it’s **structure**.
 ## Explore
 
 - Code: https://github.com/k9aif/k9-aif-framework  
-- Graph Explorer: https://graph2.k9aif.com  
-- Framework: https://k9aif.com
+- Graph Explorer: https://graph.k9x.ai  
+- Framework: https://k9x.ai
 

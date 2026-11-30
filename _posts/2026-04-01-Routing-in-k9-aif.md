@@ -286,7 +286,7 @@ agentic AI systems.
 
 More at:
 
-<a href="https://k9aif.com" target="_blank" rel="noopener noreferrer">
+<a href="https://k9x.ai" target="_blank" rel="noopener noreferrer">
   Visit K9-AIF
 </a>
 

@@ -123,9 +123,7 @@ The ABB MCP stack means the connector type — Docling, any other OCR service, o
 
 ## Live Demo
 
-The EOC is running live on RHEL at [eoc.k9x.ai](https://eoc.k9x.ai).
-
-It is login-protected — if you are interested in a walkthrough, reach out directly. The login guard is in place to protect the server, not the ideas. Everything you need to understand and replicate the system is in the framework repository.
+The EOC live demo has been retired. The code remains in the framework repository under `examples/K9X_Enterprise_Insurance_OperationsCenter/`, and the same architecture now runs, more fully, in DAS, the flagship application: [das.k9x.ai](https://das.k9x.ai). All the examples are listed at [k9x.ai/examples](https://k9x.ai/examples).
 
 ---
 
