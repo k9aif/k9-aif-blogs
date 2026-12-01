@@ -62,7 +62,7 @@ only to code. Check each one against this list before using it:
 
 | Path | What |
 |---|---|
-| `_layouts/` | `default.html` (k9x.ai shell around every page), `post.html`, `home.html` (post list + search box) |
+| `_layouts/` + `_includes/post_*.html` | `default.html` (k9x.ai shell around every page); `post.html` and `home.html` are two panes on a computer or iPad: post list with search on the left (`post_list.html`), the post on the right (`post_article.html`; home shows the latest). Phones get one pane |
 | `_includes/k9x_*.html` | **Generated, never edit here.** k9x.ai's header, footer, fonts, `site.css` and `app.js`, copied from `doit/index.html` by `doit/scripts/export_blog_shell.py`. After a menu or footer change on k9x.ai, run that script, then commit here |
 | `assets/css/style.css` | Blog-only styles (post body, list, search), scoped to `.blog-main`, on k9x.ai's tokens |
 | `_posts/YYYY-MM-DD-slug.md` | Posts. Front matter: `layout: post`, `title`, `date`, `author: Ravi Natarajan`, `categories`, `tags` |

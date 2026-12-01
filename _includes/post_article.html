@@ -1,0 +1,13 @@
+<header class="blog-post-header">
+  <h1>{% if include.link %}<a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a>{% else %}{{ include.post.title }}{% endif %}</h1>
+  <p class="blog-meta">
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%B %-d, %Y" }}</time>
+    {%- if include.post.author %} &middot; {{ include.post.author }}{% endif %}
+  </p>
+  {%- if include.post.tags and include.post.tags.size > 0 %}
+  <p class="blog-tags">{% for tag in include.post.tags %}<span class="blog-tag">{{ tag }}</span>{% endfor %}</p>
+  {%- endif %}
+</header>
+<div class="blog-body">
+  {{ include.content }}
+</div>

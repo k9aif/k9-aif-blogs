@@ -2,52 +2,20 @@
 layout: default
 ---
 <section class="blog-hero">
-  <div class="blog-wrap">
+  <div class="blog-hero-inner">
     <span class="eyebrow">Blog</span>
     <h1>{{ page.title | default: site.title }}</h1>
     <div class="lede">{{ content }}</div>
   </div>
 </section>
 
-<section class="blog-wrap blog-index">
-  <div class="blog-search">
-    <label for="blog-q" class="visually-hidden">Search posts</label>
-    <input id="blog-q" type="search" placeholder="Search posts by title, tag or summary" autocomplete="off">
-    <p class="blog-count" id="blog-count" aria-live="polite">{{ site.posts.size }} posts</p>
-  </div>
-
-  <ul class="blog-list" id="blog-list">
-    {%- for post in site.posts %}
-    {%- capture s %}{{ post.title }} {{ post.tags | join: ' ' }} {{ post.categories | join: ' ' }} {{ post.excerpt | strip_html | normalize_whitespace | truncate: 400 }}{% endcapture %}
-    <li data-search="{{ s | downcase | escape }}">
-      <div class="blog-date">{{ post.date | date: "%b %-d, %Y" }}</div>
-      <a class="blog-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <p class="blog-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 180 }}</p>
-    </li>
-    {%- endfor %}
-  </ul>
-  <p class="blog-empty" id="blog-empty" hidden>No posts match. Try a shorter word.</p>
-</section>
-
-<script>
-(function () {
-  var q = document.getElementById('blog-q');
-  var items = Array.prototype.slice.call(document.querySelectorAll('#blog-list li'));
-  var count = document.getElementById('blog-count');
-  var empty = document.getElementById('blog-empty');
-  var total = items.length;
-  function run() {
-    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    var shown = 0;
-    items.forEach(function (li) {
-      var text = li.getAttribute('data-search') || '';
-      var hit = words.every(function (w) { return text.indexOf(w) !== -1; });
-      li.hidden = !hit;
-      if (hit) shown++;
-    });
-    count.textContent = words.length ? shown + ' of ' + total + ' posts' : total + ' posts';
-    empty.hidden = shown !== 0;
-  }
-  q.addEventListener('input', run);
-})();
-</script>
+{%- assign latest = site.posts.first %}
+<div class="blog-split blog-split--home">
+  <aside class="blog-aside" aria-label="All posts">
+    {% include post_list.html excerpts=true current=latest.url %}
+  </aside>
+  <article class="blog-pane blog-post">
+    <p class="blog-latest">Latest post</p>
+    {% include post_article.html post=latest content=latest.content link=true %}
+  </article>
+</div>

@@ -1,0 +1,47 @@
+<div class="blog-search">
+  <label for="blog-q" class="visually-hidden">Search posts</label>
+  <input id="blog-q" type="search" placeholder="Search posts" autocomplete="off">
+  <p class="blog-count" id="blog-count" aria-live="polite">{{ site.posts.size }} posts</p>
+</div>
+<ul class="blog-list" id="blog-list">
+  {%- for post in site.posts %}
+  {%- capture s %}{{ post.title }} {{ post.tags | join: ' ' }} {{ post.categories | join: ' ' }} {{ post.excerpt | strip_html | normalize_whitespace | truncate: 400 }}{% endcapture %}
+  <li data-search="{{ s | downcase | escape }}"{% if post.url == include.current %} class="current"{% endif %}>
+    <a href="{{ post.url | relative_url }}"{% if post.url == include.current %} aria-current="page"{% endif %}>
+      <span class="blog-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <span class="blog-title">{{ post.title }}</span>
+    </a>
+    {%- if include.excerpts %}
+    <p class="blog-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 180 }}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
+<p class="blog-empty" id="blog-empty" hidden>No posts match. Try a shorter word.</p>
+<script>
+(function () {
+  var q = document.getElementById('blog-q');
+  var items = Array.prototype.slice.call(document.querySelectorAll('#blog-list li'));
+  var count = document.getElementById('blog-count');
+  var empty = document.getElementById('blog-empty');
+  var total = items.length;
+  q.addEventListener('input', function () {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var shown = 0;
+    items.forEach(function (li) {
+      var text = li.getAttribute('data-search') || '';
+      var hit = words.every(function (w) { return text.indexOf(w) !== -1; });
+      li.hidden = !hit;
+      if (hit) shown++;
+    });
+    count.textContent = words.length ? shown + ' of ' + total + ' posts' : total + ' posts';
+    empty.hidden = shown !== 0;
+  });
+  // keep the post being read in view inside the left pane
+  var aside = document.querySelector('.blog-aside');
+  var cur = document.querySelector('#blog-list li.current');
+  if (aside && cur && aside.scrollHeight > aside.clientHeight) {
+    aside.scrollTop = Math.max(0, cur.offsetTop - aside.clientHeight / 3);
+  }
+})();
+</script>
