@@ -1,5 +1,6 @@
 title: K9-AIF Blog
 description: Architecture-first essays, evaluations, and technical notes from the K9-AIF project.
+url: https://blog.k9x.ai
 theme: minima
 markdown: kramdown
 permalink: /:title/
@@ -7,3 +8,7 @@ permalink: /:title/
 exclude:
   - CLAUDE.md
   - _archive   # posts taken off the site; kept for the record, never built
+
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}

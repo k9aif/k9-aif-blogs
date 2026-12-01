@@ -1,182 +1,87 @@
-/* ── K9-AIF Blog Unified style.css ── */
+/* K9-AIF Blog: post and index styles on top of k9x.ai's site.css (loaded first, from k9x.ai).
+   site.css supplies the tokens (--accent, --ink, --line, --sans, --mono, ...), the header, menu band and footer.
+   Everything here is scoped to .blog-main so it never touches the shared shell. */
 
-:root {
-  --bg: #f8f7f4;
-  --text: #1c1c1c;
-  --muted: #888;
-  --border: #ddd7cf;
-  --accent: #2d6ae0;
-  --accent-hover: #1a4fba;
-  --accent-light: #eef3fc;
-  --accent-text: #1a3a6e;
-  --code-bg: #eef3fc;
-  --quote-bg: #eef3fc;
-  --quote-color: #2a4a80;
+.blog-wrap { max-width: 780px; margin: 0 auto; padding: 0 32px; }
+
+/* ── Index hero ───────────────────────────────────────────── */
+.blog-hero { background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 56px 0 44px; }
+.blog-hero h1 { margin-bottom: 14px; }
+.blog-hero .lede p { margin: 0; }
+
+/* ── Search ───────────────────────────────────────────────── */
+.blog-index { padding-top: 36px; padding-bottom: 72px; }
+.blog-search { margin-bottom: 26px; }
+.blog-search input {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+  padding: 12px 16px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface);
 }
+.blog-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.blog-count { margin-top: 10px; font-size: 14px; color: var(--text-3); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-* { box-sizing: border-box; }
+/* ── Post list ────────────────────────────────────────────── */
+.blog-list { list-style: none; }
+.blog-list li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.blog-list li[hidden] { display: none; }
+.blog-date { font-size: 13.5px; color: var(--text-3); margin-bottom: 4px; }
+.blog-title { font-size: 20px; font-weight: 650; letter-spacing: -.015em; line-height: 1.3; color: var(--ink); }
+.blog-title:hover { color: var(--accent); }
+.blog-excerpt { margin-top: 6px; font-size: 15.5px; color: var(--text-2); line-height: 1.55; }
+.blog-empty { padding: 28px 0; color: var(--text-2); }
 
-html { font-size: 18px; scroll-behavior: smooth; }
+/* ── Post page ────────────────────────────────────────────── */
+.blog-post { padding-top: 40px; padding-bottom: 64px; }
+.blog-back { font-size: 14.5px; margin-bottom: 22px; }
+.blog-back--end { margin-top: 48px; margin-bottom: 0; }
+.blog-post-header { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 30px; }
+.blog-post-header h1 { font-size: clamp(32px, 3.6vw, 44px); }
+.blog-meta { margin-top: 14px; font-size: 14.5px; color: var(--text-3); }
+.blog-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.blog-tag { font-size: 12.5px; font-weight: 500; color: var(--accent); background: var(--accent-bg); padding: 3px 10px; border-radius: 99px; }
 
-body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  line-height: 1.75;
+/* ── Post body (Markdown output) ──────────────────────────── */
+.blog-body { font-size: 17.5px; line-height: 1.75; color: var(--text); }
+.blog-body > * + * { margin-top: 1.05em; }
+.blog-body h2 { font-size: 27px; margin-top: 1.9em; }
+.blog-body h3 { font-size: 20px; font-weight: 650; margin-top: 1.6em; }
+.blog-body h4 { font-size: 17.5px; font-weight: 650; color: var(--ink); margin-top: 1.4em; }
+.blog-body h2 + *, .blog-body h3 + *, .blog-body h4 + * { margin-top: .55em; }
+.blog-body a { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.blog-body a:hover { text-decoration-color: var(--accent); }
+.blog-body strong { color: var(--ink); font-weight: 650; }
+.blog-body ul, .blog-body ol { padding-left: 1.4em; }
+.blog-body li + li { margin-top: .35em; }
+.blog-body li > ul, .blog-body li > ol { margin-top: .35em; }
+.blog-body li::marker { color: var(--accent); }
+.blog-body blockquote {
+  padding: 12px 18px; border-left: 3px solid var(--accent); background: var(--accent-bg);
+  border-radius: 0 var(--radius) var(--radius) 0; color: var(--ink);
 }
+.blog-body blockquote > * + * { margin-top: .6em; }
+.blog-body hr { border: none; border-top: 1px solid var(--line); margin: 2.2em 0; }
+.blog-body img, .blog-body video { max-width: 100%; height: auto; border-radius: 8px; margin-left: auto; margin-right: auto; }
+.blog-body iframe { max-width: 100%; }
 
-.container { max-width: 860px; margin: 0 auto; padding: 0 28px; }
-
-/* ── Header ── */
-.site-header {
-  padding: 36px 0 22px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 32px;
+/* code: inline from site.css; blocks dark, like the code on k9x.ai */
+.blog-body pre {
+  background: var(--code-bg); color: var(--code-text); font-family: var(--mono); font-size: 14px; line-height: 1.6;
+  padding: 16px 18px; border-radius: var(--radius); overflow-x: auto;
 }
+.blog-body pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+.blog-body div.highlight, .blog-body div.highlighter-rouge { background: none; }
+.blog-body :not(pre) > code { overflow-wrap: anywhere; }
 
-.site-title {
-  display: inline-block;
-  font-size: 1.6rem;
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--text);
-  margin-bottom: 4px;
-}
+/* tables */
+.blog-body table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.5; display: block; overflow-x: auto; }
+.blog-body th, .blog-body td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.blog-body th { color: var(--ink); font-weight: 600; background: var(--bg-2); border-bottom-color: var(--line-2); }
 
-.site-title:hover { color: var(--accent); }
-
-.site-description {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-/* ── Content ── */
-.content { padding-bottom: 64px; }
-
-/* ── Headings ── */
-h1 { font-size: 2rem; font-weight: 700; color: var(--text); line-height: 1.2; margin-top: 0; margin-bottom: 0.65rem; }
-h2 { font-size: 1.45rem; font-weight: 700; color: var(--accent); line-height: 1.25; margin-top: 1.8rem; margin-bottom: 0.5rem; padding-left: 0; border-left: none}
-h3 { font-size: 1.25rem; font-weight: 600; color: var(--text); line-height: 1.3; margin-top: 1.2rem; margin-bottom: 0.4rem; }
-h4 { font-size: 1.05rem; font-weight: 600; color: var(--text); line-height: 1.3; margin-top: 1rem; margin-bottom: 0.35rem; }
-
-/* Strong / Bold text */
-.content strong, .content b { font-weight: 700; color: var(--text); }
-
-/* ── Paragraphs ── */
-p { margin: 0.8rem 0; line-height: 1.7; }
-
-/* ── Lists ── */
-ul, ol { margin: 0.7rem 0 1rem 1.3rem; padding: 0; }
-li { margin: 0.35rem 0; }
-li::marker { color: var(--accent); }
-
-/* ── Links ── */
-a { color: var(--accent); text-decoration: none; }
-a:hover { color: var(--accent-hover); text-decoration: underline; }
-
-/* ── Blockquotes ── */
-blockquote {
-  margin: 1.2rem 0;
-  padding: 0.6rem 1rem;
-  border-left: 4px solid var(--accent);
-  border-radius: 0 6px 6px 0;
-  background: var(--quote-bg);
-  color: var(--quote-color);
-  font-style: italic;
-}
-
-/* ── Horizontal rules ── */
-hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
-
-/* ── Code ── */
-code { background: var(--code-bg); color: var(--accent-text); padding: 0.13rem 0.33rem; border-radius: 4px; font-size: 0.9em; }
-pre {
-  background: var(--code-bg);
-  padding: 1rem;
-  overflow-x: auto;
-  border-radius: 6px;
-  line-height: 1.55;
-  margin: 1rem 0 1.2rem;
-}
-pre code { background: none; color: var(--accent-text); padding: 0; }
-pre:hover { box-shadow: 0 0 6px rgba(0,0,0,0.05); }
-
-/* ── Images ── */
-img { max-width: 100%; height: auto; margin: 1rem 0 1.2rem; border-radius: 6px; }
-
-/* ── Tables ── */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1rem 0 1.5rem;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
-th { background: var(--accent-light); color: var(--accent-text); font-weight: 600; }
-tr:last-child td { border-bottom: none; }
-tbody tr:hover { background: #f1f1f1; }
-
-/* ── Post meta ── */
-.post-meta { display: block; color: var(--muted); font-size: 0.9rem; font-family: Georgia, serif; margin-bottom: 0.25rem; }
-
-/* ── Tags / Pills ── */
-.post-tags { margin: 0.6rem 0 1rem; }
-.post-tag {
-  display: inline-block;
-  background: var(--accent-light);
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-family: Georgia, serif;
-  font-weight: 700;
-  padding: 2px 10px;
-  border-radius: 20px;
-  margin-right: 5px;
-  margin-bottom: 4px;
-  text-decoration: none;
-}
-.post-tag:hover { background: var(--accent); color: #fff; text-decoration: none; }
-
-/* ── Post list (index) ── */
-.post-list-heading { margin-top: 1.5rem; }
-.post-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
-.post-list li { margin-bottom: 1.4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
-.post-link { font-size: 1.3rem; font-weight: 700; line-height: 1.3; color: var(--accent); }
-.post-link:hover { color: var(--accent-hover); }
-
-/* ── Compact post list ── */
-.compact-post-list { list-style: none; padding: 0; margin: 0; }
-.compact-post-list li { padding: 0 0 0.95rem 0; margin: 0 0 0.95rem 0; border-bottom: 1px solid var(--border); }
-
-.post-date { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.2rem; }
-.post-title-link { font-size: 1.08rem; font-weight: 700; line-height: 1.3; color: var(--accent); text-decoration: none; }
-.post-title-link:hover { color: var(--accent-hover); text-decoration: underline; }
-
-/* ── Home intro ── */
-.home-intro { margin-bottom: 1.5rem; }
-.home-intro p { margin: 0; font-size: 1.02rem; color: var(--text); }
-
-/* ── Post index ── */
-.post-index h2 { margin-top: 0; margin-bottom: 0.9rem; font-size: 1.6rem; color: var(--text); }
-
-/* ── Footer ── */
-.site-footer { border-top: 1px solid var(--border); padding: 22px 0 38px; color: var(--muted); font-size: 0.9rem; }
-
-/* ── Responsive ── */
+/* ── Phones ───────────────────────────────────────────────── */
 @media (max-width: 640px) {
-  html { font-size: 17px; }
-  .container { padding: 0 20px; }
-  .site-header { padding-top: 28px; margin-bottom: 24px; }
-  .site-title { font-size: 1.65rem; }
-  h1 { font-size: 1.7rem; }
-  h2 { font-size: 1.28rem; }
-  .post-link { font-size: 1.15rem; }
+  .blog-wrap { padding: 0 16px; }
+  .blog-hero { padding: 40px 0 32px; }
+  .blog-body { font-size: 17px; }
+  .blog-body h2 { font-size: 23px; }
+  .blog-title { font-size: 18px; }
 }

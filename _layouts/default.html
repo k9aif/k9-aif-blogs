@@ -4,55 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <title>{% if page.title and page.layout != 'home' %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | normalize_whitespace | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <!-- Open Graph -->
   <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | normalize_whitespace | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ page.image | default: '/assets/images/default-blog.png' | absolute_url }}">
+  <meta property="og:image" content="{{ page.image | default: 'https://k9x.ai/assets/og-image.png' | absolute_url }}">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  <meta name="twitter:image" content="{{ page.image | default: '/assets/images/default-blog.png' | absolute_url }}">
+  <meta name="twitter:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | normalize_whitespace | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta name="twitter:image" content="{{ page.image | default: 'https://k9x.ai/assets/og-image.png' | absolute_url }}">
 
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <!-- k9x.ai look: fonts and site.css from k9x.ai (generated include), then the blog's own content styles -->
+  {% include k9x_head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   <script data-goatcounter="https://k9x.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="container">
+{% include k9x_header.html %}
 
-    <!-- Clickable title -->
-    <a class="site-title" href="https://k9x.ai/" style="text-decoration:none;color:inherit;">
-      {{ site.title }}
-    </a>
+<main class="blog-main">
+  {{ content }}
+</main>
 
-    <p class="site-description">{{ site.description }}</p>
-
-    <!-- Navigation -->
-  <nav class="blog-nav">
-  <a href="https://k9x.ai/" class="nav-link back-home">← Back to Home</a>
-</nav>
-
-  </div>
-</header>
-
-  <main class="container content">
-    {{ content }}
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© {{ site.time | date: "%Y" }} K9-AIF Blog</p>
-    </div>
-  </footer>
+{% include k9x_footer.html %}
+{% include k9x_scripts.html %}
 </body>
 </html>
