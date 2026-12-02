@@ -70,13 +70,14 @@ the riskiest leg (moving money) a step with no model in it at all.**
 | 3. VendorCheckAgent | only validated fields | **yes** (vendor record over MCP) | no | none needed |
 | 4. `K9RulesAgent` | only validated fields | the record it is given | no | none (rules engine) |
 | Payment adapter (`BaseApiAdapter`) | no | the approved values | **yes** | none |
-| Vendor notice adapter (`BaseApiAdapter`) | no (a fixed template) | the vendor's contact on record | **yes** (email) | none |
+| Vendor notice adapter (`BaseApiAdapter`) | no (a fixed template) | the vendor's contact on record | **yes** (encrypted email) | none |
 
 The orchestrator decides the path, and the vendor record is what it trusts, not the invoice:
 
 - **Bank details differ from the record.** Payment stops. The vendor gets an email at the address on
   record, never one taken from the invoice, asking them to sign in to the vendor portal and update their
-  bank details there. The email has no link: the vendor signs in the way they always do.
+  bank details there. The email is sent encrypted, carries no bank details and has no link: the vendor
+  signs in the way they always do.
 - **Vendor not in the record.** `RequiresHIL`: is this a new vendor, or why is there no record? The person
   decides whether to start onboarding, not whether to pay. The invoice waits until the vendor exists.
 - **Amount over a limit, or a duplicate.** `RequiresHIL`, with the page image attached.
