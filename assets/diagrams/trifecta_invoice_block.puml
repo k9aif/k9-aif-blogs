@@ -1,0 +1,41 @@
+@startuml trifecta_invoice_block
+top to bottom direction
+
+actor "Accounts payable clerk" as P
+rectangle "Scanned invoice\n(untrusted: anyone can send one)" as DOC
+
+rectangle "Application built on K9-AIF" as App {
+  rectangle "Router\nadmit(): verify who sent the request" as R
+  rectangle "InvoiceOrchestrator" as O
+  rectangle "InvoiceSquad  (squad YAML sets the order)" as S {
+    rectangle "1. ParseAgent  (DoclingParser)\nGranite Docling V2: page -> structure\n[untrusted content only]" as A1
+    rectangle "2. ExtractAgent  (quarantined)\nGranite Vision 5.0 via llm_invoke\nuntrusted page in, schema JSON out\nno tools, no private data" as A2
+    rectangle "3. VendorCheckAgent\nreads the vendor record over MCP\nsees only validated fields, never raw text\n[private data only]" as A3
+    rectangle "4. K9RulesAgent\nbank change, limits, duplicates\n(business rules engine)" as A4
+  }
+  rectangle "Payment adapter  (BaseApiAdapter, no model)\nsends only approved, structured values\n[external action only]" as PAY
+}
+
+rectangle "Vendor MCP server\nvalidates the token: person + audience" as M
+rectangle "K9X HIL\na person approves or rejects" as HIL
+rectangle "ERP / bank" as ERP
+
+P --> R : upload
+DOC ..> R
+R --> O
+O --> S
+A1 --> A2 : enriched context
+A2 --> A3 : invoice fields (JSON)
+A3 --> M : VendorCheckAgent: tool call\n(on behalf of the clerk)
+A3 --> A4
+O --> HIL : RequiresHIL\n(bank changed, over limit)
+O --> PAY : approved only
+PAY --> ERP
+
+note right of S
+  Every agent step:
+  in filters -> Shield + Guardian (pre)
+  -> agent -> out filters
+  -> Shield + Guardian (post)
+end note
+@enduml
