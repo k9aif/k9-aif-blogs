@@ -216,7 +216,11 @@ Where one can slip through:
 - **The vision model reads what people can't see.** Text inside the image is a new place to hide
   instructions, and no text check sees it before the model does.
 - **Some attacks aren't attacks.** A clean, well-formed invoice with new bank details isn't an
-  injection; it's fraud. No filter catches it. Rules and a person do.
+  injection; it's fraud. No filter catches it. Rules and a person do. When the bank details on the
+  invoice differ from the vendor record, the payment stops and the case goes to K9X HIL. The reviewer
+  either calls the vendor to confirm, on the number already on file and never the one on the invoice,
+  or sends the vendor a message that the new bank details must be entered in the supplier portal.
+  Until one of those happens, nothing is paid.
 
 So the design doesn't rest on detection. It rests on **containment**: when something slips through,
 it lands in an agent that has nothing to steal and no way out, and the one step that moves money has no
