@@ -70,10 +70,18 @@ the riskiest leg (moving money) a step with no model in it at all.**
 | 3. VendorCheckAgent | only validated fields | **yes** (vendor record over MCP) | no | none needed |
 | 4. `K9RulesAgent` | only validated fields | the record it is given | no | none (rules engine) |
 | Payment adapter (`BaseApiAdapter`) | no | the approved values | **yes** | none |
+| Vendor notice adapter (`BaseApiAdapter`) | no (a fixed template) | the vendor's contact on record | **yes** (email) | none |
 
-The orchestrator decides the path. A changed bank account, an amount over a limit or a duplicate raises
-`RequiresHIL`, and K9X HIL puts the case in front of a person with the page image attached. Only an
-approved invoice reaches the payment adapter.
+The orchestrator decides the path, and the vendor record is what it trusts, not the invoice:
+
+- **Bank details differ from the record.** Payment stops. The vendor gets an email at the address on
+  record, never one taken from the invoice, asking them to sign in to the vendor portal and update their
+  bank details there. The email has no link: the vendor signs in the way they always do.
+- **Vendor not in the record.** `RequiresHIL`: is this a new vendor, or why is there no record? The person
+  decides whether to start onboarding, not whether to pay. The invoice waits until the vendor exists.
+- **Amount over a limit, or a duplicate.** `RequiresHIL`, with the page image attached.
+
+Only an approved invoice reaches the payment adapter, and it pays the account on record.
 
 ## 1. Poisoned documents, all kinds
 
@@ -216,11 +224,15 @@ Where one can slip through:
 - **The vision model reads what people can't see.** Text inside the image is a new place to hide
   instructions, and no text check sees it before the model does.
 - **Some attacks aren't attacks.** A clean, well-formed invoice with new bank details isn't an
-  injection; it's fraud. No filter catches it. Rules and a person do. When the bank details on the
-  invoice differ from the vendor record, the payment stops and the case goes to K9X HIL. The reviewer
-  either calls the vendor to confirm, on the number already on file and never the one on the invoice,
-  or sends the vendor a message that the new bank details must be entered in the supplier portal.
-  Until one of those happens, nothing is paid.
+  injection; it's fraud. No filter catches it. The vendor record does: payment goes only to the account
+  on record, and a different account on the invoice stops the payment and sends the vendor an email
+  asking them to update the portal. But a match isn't proof. If an attacker gets into the vendor's
+  email or portal account first, the record and the invoice agree. So a bank change made in the portal
+  is confirmed with the contact already on file before it's used, and a payment to a recently changed
+  account goes to a person even when everything matches.
+- **A real vendor can bill for work nobody ordered.** Right bank details, wrong invoice. That's the
+  three-way match (invoice against purchase order and receipt), which every ERP already does. It's
+  outside this demo; the point here is only that the model reading the invoice never decides the payment.
 
 So the design doesn't rest on detection. It rests on **containment**: when something slips through,
 it lands in an agent that has nothing to steal and no way out, and the one step that moves money has no
