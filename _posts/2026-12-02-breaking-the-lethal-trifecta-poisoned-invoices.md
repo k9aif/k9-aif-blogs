@@ -11,8 +11,15 @@ later the first one was running on my workstation. This post is the design of wh
 them: local intake of scanned invoices, where the documents never leave the machine, and where a
 poisoned invoice can't turn the agents against the company that runs them.
 
-This is Part 1: the design. Every control it relies on is already in K9-AIF, each with a test you can
-run. The runnable example (the invoice flow, the poisoned-document set and its results) is in the
+I could design this in two days because almost nothing in it is new. K9-AIF has grown release by
+release around one architecture: agents, squads and orchestrators with fixed roles, and governance
+applied by the base classes, not by each application. So the controls this post needs were already
+there, each with a test: Shield's checks, Guardian, the filters, the tool gate, acting on behalf of the
+person who asked, and human review in K9X HIL. The only new work was letting a model see the page image
+(built, planned release 1.37.0). The rest of the post is about using what exists, not building it. It
+also gave me the chance to build a new example on IBM's newest open Granite models.
+
+This is Part 1: the design. The runnable example (the invoice flow, the poisoned-document set and its results) is in the
 pipeline; Part 2 will show what each attack actually did, including the two this design can't settle
 on paper: instructions painted into the scanned image, which only the vision model reads, and a
 reworded override with no trigger words, which only Guardian can catch.
