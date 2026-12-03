@@ -12,7 +12,7 @@ them: local intake of scanned invoices, where the documents never leave the mach
 poisoned invoice can't turn the agents against the company that runs them.
 
 I could design this in two days because almost nothing in it is new. K9-AIF has grown release by
-release around one architecture: agents, squads and orchestrators with fixed roles, and governance
+release around one architecture: routers, orchestrators, squads and agents with fixed roles, and governance
 applied by the base classes, not by each application. So the controls this post needs were already
 there, each with a test: Shield's checks, Guardian, the filters, the tool gate, acting on behalf of the
 person who asked, and human review in K9X HIL. The only new work was letting a model see the page image
