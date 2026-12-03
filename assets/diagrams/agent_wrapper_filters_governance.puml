@@ -1,0 +1,29 @@
+@startuml agent_wrapper_filters_governance
+top to bottom direction
+
+rectangle "Payload\n(from the squad)" as IN
+rectangle "BaseAgent wrapper  (every agent class; an override can't skip it)" as W {
+  rectangle "In filters\nTRANSFORM\ntext_normalize: reveal hidden\ncharacters\nattention: label untrusted parts" as FIN
+  rectangle "Shield + Guardian (pre)\nDECIDE\npattern checks, then\nsemantic check" as GPRE
+  rectangle "The agent\nexecute()\nmodel calls via llm_invoke" as AG
+  rectangle "Out filters\nTRANSFORM\njson_output: valid JSON\nagainst the schema, or fail" as FOUT
+  rectangle "Shield + Guardian (post)\nDECIDE\nsame checks on the way out" as GPOST
+}
+rectangle "Result\n(to the squad)" as OUT
+rectangle "Step fails, recorded\n(propagates to the orchestrator;\nnothing is passed on as if valid)" as STOP
+
+IN --> FIN
+FIN --> GPRE
+GPRE --> AG : pass
+AG --> FOUT
+FOUT --> GPOST
+GPOST --> OUT : pass
+GPRE ..> STOP : block\n(PermissionError)
+FOUT ..> STOP : invalid output\n(FilterError)
+GPOST ..> STOP : block
+note bottom of GPRE
+  Guardian unreachable:
+  refused by default (fail_closed),
+  never passed as screened.
+end note
+@enduml

@@ -2,40 +2,48 @@
 top to bottom direction
 
 actor "Accounts payable clerk" as P
-rectangle "Scanned invoice\n(untrusted: anyone can send one)" as DOC
+rectangle "Scanned invoice\n(untrusted: anyone can send one)" as DOC #FFE6C7
 
 rectangle "Application built on K9-AIF" as App {
   rectangle "Router\nadmit(): verify who sent the request" as R
-  rectangle "InvoiceOrchestrator" as O
+  rectangle "InvoiceOrchestrator\ndecides the path; trusts the vendor record, not the invoice" as O
   rectangle "InvoiceSquad  (squad YAML sets the order)" as S {
-    rectangle "1. ParseAgent  (DoclingParser)\nGranite Docling V2: page -> structure\n[untrusted content only]" as A1
-    rectangle "2. ExtractAgent  (quarantined)\nGranite Vision 5.0 via llm_invoke\nuntrusted page in, schema JSON out\nno tools, no private data" as A2
-    rectangle "3. VendorCheckAgent\nreads the vendor record over MCP\nsees only validated fields, never raw text\n[private data only]" as A3
-    rectangle "4. K9RulesAgent\nbank change, limits, duplicates\n(business rules engine)" as A4
+    rectangle "1. ParseAgent  (DoclingParser)\nGranite Docling V2: page -> structure\nLEG: untrusted content" as A1 #FFE6C7
+    rectangle "2. ExtractAgent  (quarantined)\nGranite Vision 5.0 via llm_invoke\nuntrusted page in, schema-checked JSON out\nno tools, no private data\nLEG: untrusted content" as A2 #FFE6C7
+    rectangle "3. VendorCheckAgent\nreads the vendor record over MCP\nsees only validated fields, never raw text\nLEG: private data" as A3 #DCEBFF
+    rectangle "4. K9RulesAgent\nbank change, limits, duplicates\n(business rules engine)" as A4 #DCEBFF
   }
-  rectangle "Payment adapter  (BaseApiAdapter, no model)\nsends only approved, structured values\n[external action only]" as PAY
+  rectangle "Payment adapter  (BaseApiAdapter, no model)\npays the account on record, approved cases only\nLEG: acts outside" as PAY #DDF2DD
+  rectangle "Vendor notice adapter  (BaseApiAdapter, no model)\nfixed template, encrypted email to the contact on record\nLEG: acts outside" as NOTE #DDF2DD
 }
 
 rectangle "Vendor MCP server\nvalidates the token: person + audience" as M
-rectangle "K9X HIL\na person approves or rejects" as HIL
+rectangle "K9X HIL\na person decides" as HIL
 rectangle "ERP / bank" as ERP
+rectangle "Vendor\n(signs in to the portal as usual)" as V
 
 P --> R : upload
 DOC ..> R
 R --> O
 O --> S
 A1 --> A2 : enriched context
-A2 --> A3 : invoice fields (JSON)
+A2 --> A3 : invoice fields (JSON only)
 A3 --> M : VendorCheckAgent: tool call\n(on behalf of the clerk)
 A3 --> A4
-O --> HIL : RequiresHIL\n(bank changed, over limit)
+O --> HIL : RequiresHIL\n(new vendor, over limit, duplicate)
+O --> NOTE : bank details differ\nfrom the record
 O --> PAY : approved only
 PAY --> ERP
+NOTE --> V
 
-note right of S
-  Every agent step:
-  in filters -> Shield + Guardian (pre)
-  -> agent -> out filters
-  -> Shield + Guardian (post)
-end note
+legend right
+  |= Colour |= Leg of the lethal trifecta |
+  |<#FFE6C7>| untrusted content |
+  |<#DCEBFF>| private data |
+  |<#DDF2DD>| acts outside (no model) |
+  No box holds more than one leg.
+  Every agent step runs inside the same
+  wrapper: filters, then Shield + Guardian,
+  in and out (shown below).
+endlegend
 @enduml

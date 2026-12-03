@@ -13,7 +13,9 @@ poisoned invoice can't turn the agents against the company that runs them.
 
 This is Part 1: the design. Every control it relies on is already in K9-AIF, each with a test you can
 run. The runnable example (the invoice flow, the poisoned-document set and its results) is in the
-pipeline; Part 2 will show what each attack actually did.
+pipeline; Part 2 will show what each attack actually did, including the two this design can't settle
+on paper: instructions painted into the scanned image, which only the vision model reads, and a
+reworded override with no trigger words, which only Guardian can catch.
 
 ## The new Granite models, and why they matter here
 
@@ -54,7 +56,9 @@ the riskiest leg (moving money) a step with no model in it at all.**
 
 ## The flow
 
-![The invoice flow: no agent holds all three legs](../assets/images/blogs/trifecta_invoice_block.png)
+![The invoice flow: each box is coloured by the one leg of the trifecta it holds](../assets/images/blogs/trifecta_invoice_block.png)
+
+Each colour is one leg of the trifecta. No box has two colours.
 
 | Step | Untrusted content | Private data | Acts outside | Model |
 |---|---|---|---|---|
@@ -129,11 +133,24 @@ agent_filters:
     schema:
       type: object
       required: [vendor_id, invoice_number, amount, currency, bank_account]
+      properties:                   # every field typed, and patterned where it can be
+        vendor_id:      {type: string, pattern: "^V-[0-9]{4,8}$"}
+        invoice_number: {type: string, pattern: "^[A-Z0-9-]{1,24}$"}
+        amount:         {type: number}
+        currency:       {type: string, pattern: "^[A-Z]{3}$"}
+        bank_account:   {type: string, pattern: "^[A-Z]{2}[0-9]{2}[A-Z0-9 ]{10,32}$"}
       additionalProperties: false   # no "notes", no room for a message to the next agent
 ```
 
-An instruction hidden in the invoice can at worst produce a wrong value in a typed field. It can't
-reach the next agent as a sentence. This is the quarantined-model idea from Willison's
+Here is what that does to four poisoned outputs. I ran each one through the filter with exactly this
+schema on the k9-aif 1.36.0 wheel:
+
+![Four poisoned outputs through ExtractAgent's json_output filter: two fail, two pass](../assets/images/blogs/extract_agent_schema_quarantine.png)
+
+An extra field fails the step, and so does a sentence written into a field, because it doesn't match
+the field's pattern. Prose around the JSON is dropped. What gets through is a well-formed value, and a
+wrong value is the worst a hidden instruction can produce. It can't reach the next agent as a sentence.
+The patterns matter: without them, a free-text field could carry one. This is the quarantined-model idea from Willison's
 [Dual LLM pattern](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) and Google DeepMind's
 [CaMeL](https://arxiv.org/abs/2503.18813): the model that reads untrusted text has no privileges, and
 what it hands on is data, not instructions.
@@ -171,9 +188,15 @@ security:
 
 Every agent class gets the same wrapper, so an agent can't skip it by overriding its own code:
 
-```
-in filters  ->  Shield + Guardian (pre)  ->  the agent  ->  out filters  ->  Shield + Guardian (post)
-```
+![The wrapper around every agent: filters transform, Shield and Guardian decide, in and out](../assets/images/blogs/agent_wrapper_filters_governance.png)
+
+In plain terms:
+
+| Layer | What it is | What it does to a poisoned invoice |
+|---|---|---|
+| Filters | code that rewrites the text | makes hidden characters visible, labels untrusted parts, forces the output into the schema |
+| Shield | fixed pattern checks, no model | blocks known attack wording, payment-diversion phrasing, oversized input, outbound links |
+| Guardian | a small safety model (Granite Guardian) | judges what patterns can't: a reworded override, an impersonated agent |
 
 - **Filters transform.** `text_normalize` applies Unicode NFKC (fullwidth letters become plain ones),
   removes zero-width and other invisible characters, and turns hidden tag characters into visible text;
@@ -249,8 +272,8 @@ Two more steps I plan to take:
 |---|---|
 | Shield checks, Guardian (whole text, named risks), Filters, tool gate, tool-result screening, on-behalf-of | **Built**, k9-aif 1.36.0, tests named above |
 | Granite Vision 5.0 4B on vLLM (rootless Podman, GPU) | **Running** |
-| Page images on `InferenceRequest`, a `vision` capability for the model router | Built, in the next framework release |
-| `DoclingParser` VLM pipeline option | Built, in the next framework release |
+| Page images on `InferenceRequest`, a `vision` capability for the model router | Built; planned release 1.37.0 |
+| `DoclingParser` VLM pipeline option | Built; planned release 1.37.0 |
 | Granite Docling V2 in Docling Serve (GPU image) | In the pipeline |
 | The runnable example: invoice flow, vendor MCP server, rules, HIL | In the pipeline |
 | The poisoned-invoice set and its results | In the pipeline (Part 2) |
