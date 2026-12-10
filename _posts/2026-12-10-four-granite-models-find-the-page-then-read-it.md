@@ -7,10 +7,20 @@ categories: [architecture, ai, agent-systems, security]
 tags: [K9-AIF, Granite, Docling, Granite Embedding, Granite Vision, Granite Guardian, k9x Shield, document intake, evals]
 ---
 <!-- DRAFT: depends on k9-aif 1.37.0 (released) and the live demo at examples.k9x.ai/docling-granite (examples ed55878+). Push only on Ravi's go. -->
-In [Part 1](../breaking-the-lethal-trifecta-poisoned-invoices/) I designed local intake of
-scanned invoices on IBM's new open Granite models, and promised a runnable example. It is live now:
-[examples.k9x.ai/docling-granite](https://examples.k9x.ai/docling-granite/). Four Granite models work
-together in it, and every step is governed by K9-AIF.
+IBM [announced three new Granite models](https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work)
+for one document pipeline: Granite Embedding to find the pages, Granite Docling to convert them to
+structured content, and Granite Vision to extract data from complex visuals. Having read that, I wanted to
+build an example with them.
+
+I have my framework, K9-AIF, which is stable and has evolved over 17 months. With a strong framework and
+structure already in place, it was easy to build this example with the help of Claude Code. The new work
+was the application: which squads, which agents, which samples. The routing, the governance, the
+evals' plumbing and the deployment pattern were already there.
+
+It is live now: [examples.k9x.ai/docling-granite](https://examples.k9x.ai/docling-granite/). The three
+new models work together with a fourth, Granite Guardian, and every step is governed by K9-AIF. It is
+also the runnable example I promised in [Part 1](../breaking-the-lethal-trifecta-poisoned-invoices/),
+where I designed local intake of scanned invoices on these models.
 
 ![Four IBM Granite models, one poisoned invoice](../assets/images/blogs/granite-live-card.png)
 
