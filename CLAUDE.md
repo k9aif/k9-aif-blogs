@@ -58,6 +58,17 @@ only to code. Check each one against this list before using it:
 - Vendor products may be named when Ravi asks; describe them from their own
   docs, fairly, with links.
 
+## Title and final check (before every commit)
+
+- **Simple and clear title that states the thesis**: a reader scanning the post list knows what they will learn.
+  Lead with the point ("Applying IBM Granite Models Efficiently: Find the Page, Read It, Govern Every Step"), not a
+  teaser that only makes sense after reading.
+- **Double-check before committing: nothing stated incorrectly.** Re-read the whole post against the live system and
+  the code: every number (measured, or labelled an estimate), every name and version, every "runs when", every link.
+  A house term the reader can't know (e.g. "PowerAI") is either defined in the post or replaced ("the RTX 5090").
+- **Change every occurrence** (workspace rule, `../CLAUDE.md`): when a fact or the title changes, update every place
+  that states it, including other posts and the example pages that link to it.
+
 ## Layout
 
 | Path | What |
