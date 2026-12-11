@@ -14,7 +14,7 @@ build an example with them.
 
 I have my framework, K9-AIF, which is stable and has evolved over 17 months. With a strong framework and
 structure already in place, it was easy to build this example with the help of Claude Code. The new work
-was the application: which squads, which agents, which samples. The routing, the governance, the
+was just identifying the squads and agents. The routing, the governance, the
 evals' plumbing and the deployment pattern were already there.
 
 People will say I used AI. I did; that is what Claude Code is. But the framework is the backbone, and
