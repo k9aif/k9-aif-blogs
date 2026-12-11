@@ -17,8 +17,9 @@ structure already in place, it was easy to build this example with the help of C
 was just identifying the squads and agents. The routing, the governance, the
 evals' plumbing and the deployment pattern were already there.
 
-People will say I used AI. I did; that is what Claude Code is. But the framework is the backbone, and
-that is the point. The K9X ecosystem was not built overnight: the governance every agent gets, the model
+AI was the developer here. Claude Code wrote the code, inside the structure the framework already
+sets: its routers, orchestrators, squads and agents, and its governance. The design and the decisions were mine.
+The framework is the backbone, and that is the point. The K9X ecosystem was not built overnight: the governance every agent gets, the model
 router, the HIL contract, the filters, the security checks, each came release by release, each with its
 tests. An AI coding assistant is fast when it has a structure like that to work inside. Without one, you get a fast demo: inconsistent code, no common
 structure, and no governance. With one, you get a governed application.
