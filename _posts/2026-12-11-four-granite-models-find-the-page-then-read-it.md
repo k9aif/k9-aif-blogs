@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Applying IBM Granite Models Efficiently: Find the Page, Read It, Govern Every Step"
+title: "Applying IBM Granite Models Efficiently, Governed at Every Step"
 date: 2026-12-11
 author: Ravi Natarajan
 categories: [architecture, ai, agent-systems, security]
@@ -59,7 +59,7 @@ directly, with no Kafka; new in K9-AIF 1.38.0, tested in `tests/test_router_mess
 k9x Shield and then Granite Guardian sit in front of and behind every agent. No agent asks for it; the
 `BaseAgent` wrapper applies it, so an agent written tomorrow gets it too.
 
-## Find the page first
+## Long packets: find the pages first
 
 A vendor faxes a 40-page packet: an agreement, letters, purchase orders, packing slips, a tax form, a
 signed acceptance, a handwritten note, and three invoices somewhere in the middle. Reading all 40 pages
@@ -159,7 +159,7 @@ costs money.
 | Governance on a question (Shield + Guardian) | every question | about 2 s; milliseconds when Guardian's SAFE verdict for that exact text is cached |
 | Read a page (Granite Docling V2 2B on the Mac mini) | per page found | 4 to 8 s |
 
-Find the pages first, and the slow step runs on 3 pages instead of 40. Guardian keeps SAFE verdicts by the
+For a long packet, find the pages first, and the slow step runs on 3 pages instead of 40. Guardian keeps SAFE verdicts by the
 text's hash; an unsafe verdict is never cached, so anything risky is judged again every time.
 
 ## Try it

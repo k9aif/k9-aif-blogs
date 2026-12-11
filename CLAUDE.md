@@ -61,7 +61,7 @@ only to code. Check each one against this list before using it:
 ## Title and final check (before every commit)
 
 - **Simple and clear title that states the thesis**: a reader scanning the post list knows what they will learn.
-  Lead with the point ("Applying IBM Granite Models Efficiently: Find the Page, Read It, Govern Every Step"), not a
+  Lead with the point ("Applying IBM Granite Models Efficiently, Governed at Every Step"), not a
   teaser that only makes sense after reading.
 - **Double-check before committing: nothing stated incorrectly.** Re-read the whole post against the live system and
   the code: every number (measured, or labelled an estimate), every name and version, every "runs when", every link.
