@@ -20,8 +20,8 @@ evals' plumbing and the deployment pattern were already there.
 People will say I used AI. I did; that is what Claude Code is. But the framework is the backbone, and
 that is the point. The K9X ecosystem was not built overnight: the governance every agent gets, the model
 router, the HIL contract, the filters, the security checks, each came release by release, each with its
-tests. An AI coding assistant is fast when it has a structure like that to work inside. Without one, you
-get a fast demo; with one, you get a governed application in a day.
+tests. An AI coding assistant is fast when it has a structure like that to work inside. Without one, you get a fast demo: inconsistent code, no common
+structure, and no governance. With one, you get a governed application.
 
 It is live now: [examples.k9x.ai/docling-granite](https://examples.k9x.ai/docling-granite/). The three
 new models work together with a fourth, Granite Guardian, and every step is governed by K9-AIF. It is
