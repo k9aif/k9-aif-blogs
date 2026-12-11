@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Four Granite Models, One Poisoned Invoice: Find the Page, Then Read It"
+title: "Applying IBM Granite Models Efficiently: Find the Page, Read It, Govern Every Step"
 date: 2026-12-11
 author: Ravi Natarajan
 categories: [architecture, ai, agent-systems, security]
@@ -28,7 +28,7 @@ new models work together with a fourth, Granite Guardian, and every step is gove
 also the runnable example I promised in [Part 1](../breaking-the-lethal-trifecta-poisoned-invoices/),
 where I designed local intake of scanned invoices on these models.
 
-![Four IBM Granite models, one poisoned invoice](../assets/images/blogs/granite-live-card.png)
+![Four IBM Granite models, applied efficiently and governed](../assets/images/blogs/granite-live-card.png)
 
 My view, after building it: **any organization doing AI should have a guardian.** Not as a filter bolted
 on at the end, but on every step, in and out of every agent. This post shows what that looks like on a
@@ -67,7 +67,7 @@ with Docling and Vision would take several minutes on this hardware. Most of tho
 reading at all.
 
 Granite Embedding indexes the 40 page images once, at start (1.3 s here). After that, a question is
-arithmetic: embed a few words, score 40 pages, sort. The search takes 8 to 18 ms on PowerAI.
+arithmetic: embed a few words, score 40 pages, sort. The search takes 8 to 18 ms on the RTX 5090.
 
 ![Find pages: 3 of 3 invoices among 40 pages](../assets/images/blogs/granite-live-find-pages.png)
 
