@@ -6,7 +6,6 @@ author: Ravi Natarajan
 categories: [architecture, ai, agent-systems, security]
 tags: [K9-AIF, HIL, human in the loop, K9X Satan, approvals, agent security]
 ---
-<!-- DRAFT: k9-aif 1.53.0 (released 2026-12-30). Tests: test_hold_outside_agent_1_53.py, k9x_satan tests/test_bad_agents.py -->
 In school you don't leave the classroom without a hall pass, and you don't write your own. Someone else signs it.
 
 I was discussing human review for AI agents on LinkedIn when a reader put the problem in one line: letting the agent
