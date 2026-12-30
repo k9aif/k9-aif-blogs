@@ -1,0 +1,25 @@
+@startuml hall_pass_glance
+title An agent can ask for a person. It cannot skip the person.
+top to bottom direction
+
+actor "Customer, or attacker" as Sender
+rectangle "**Router**\nchecks the request" as Router
+rectangle "**Orchestrator**\nholds the request, records the case" as Orch
+rectangle "**Squad**: decides what runs next, and stops the flow" as Squad {
+  rectangle "**Agents**\nread, extract,\nmay ask for a person" as Agents
+  rectangle "**Rules step**\ndecides on the records,\nno model" as Rules
+  rectangle "**Payment step**\nexactly what was\napproved, once" as Pay
+  Agents -right-> Rules
+  Rules -right-> Pay : approved
+}
+rectangle "**K9X HIL**\nthe review queue" as HIL
+actor "Person decides" as Person
+
+Sender -down-> Router
+Router -down-> Orch
+Orch -down-> Squad
+Squad .up.> Orch : HOLD
+Orch .right.> HIL : task
+HIL .right.> Person
+HIL .up.> Router : decision for this case
+@enduml

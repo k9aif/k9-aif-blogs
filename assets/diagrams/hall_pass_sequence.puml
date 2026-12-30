@@ -1,0 +1,40 @@
+@startuml hall_pass_sequence
+title A held payment, from the agent's request to the person's decision
+participant Router
+participant Orchestrator
+participant Squad
+participant Agent
+participant "Rules step" as Rules
+participant "Payment step" as Pay
+queue "K9X HIL" as HIL
+actor Person
+
+Router -> Orchestrator : request
+Orchestrator -> Squad : run the flow
+Squad -> Agent : its own copy of the request
+Agent --> Squad : result + "is a person needed?"
+note over Squad
+  Yes, or no usable answer:
+  the squad stops here.
+end note
+Squad -> Rules : decide
+Rules --> Squad : a person must decide
+Squad --> Orchestrator : HOLD (RequiresHIL)
+Orchestrator -> Orchestrator : record the case
+Orchestrator -> HIL : task
+
+... minutes or days ...
+
+HIL -> Person : review
+Person -> HIL : approve
+HIL -> Router : decision for this case
+Router -> Router : right role? signed?
+Router -> Orchestrator : resume
+Orchestrator -> Orchestrator : matches the recorded case?\nnot used before?
+Orchestrator -> Squad : run the flow
+Squad -> Rules : decide, with the person's decision
+Rules --> Squad : approved: this payment
+Squad -> Pay : run
+Pay -> Pay : exactly this payment? once?
+Pay --> Squad : paid
+@enduml

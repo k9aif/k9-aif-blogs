@@ -1,0 +1,55 @@
+@startuml hall_pass_classes
+title Who asks, who holds, who decides
+hide empty members
+
+class K9EventRouter {
+  +route(event)
+  +listen_for_hil_replies()
+}
+
+abstract class BaseOrchestrator {
+  +execute_flow(payload)
+  +handle_requires_hil(hold, payload)
+}
+
+class BaseHILOrchestrator {
+  records the case, sends the task
+}
+
+class RoutingStateStore {
+  hil_pending: one row per case
+}
+
+class BaseSquad {
+  flow: review_answer, approved_by
+  +execute(payload)
+}
+
+abstract class BaseAgent {
+  +execute(payload)
+}
+
+class K9RulesAgent {
+  decision, approved transaction
+}
+
+class Approval {
+  one transaction, one use
+}
+
+class RequiresHIL <<exception>> {
+  reason, priority
+}
+
+K9EventRouter --> "1..*" BaseOrchestrator : routes to
+BaseOrchestrator --> "1..*" BaseSquad : runs
+BaseSquad o-- "1..*" BaseAgent : runs in order
+BaseAgent <|-- K9RulesAgent : through BaseRulesAgent
+
+BaseAgent ..> RequiresHIL : may ask
+BaseSquad ..> RequiresHIL : raises
+BaseSquad ..> Approval : opens, on the\nrules' decision
+BaseOrchestrator --> BaseHILOrchestrator : hands over the hold
+BaseHILOrchestrator --> RoutingStateStore : writes the case
+K9EventRouter --> RoutingStateStore : records the decision
+@enduml
