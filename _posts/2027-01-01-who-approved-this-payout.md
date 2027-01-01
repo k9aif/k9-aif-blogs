@@ -63,7 +63,7 @@ payment systems and its audit department.
 
 ## Where it sits
 
-![A request enters K9-AIF through the Router and reaches each agent framework through an adapter; the shared enterprise services work at every layer; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=6)
+![A request enters K9-AIF through the Router and reaches each agent framework through an adapter; the shared enterprise services work at every layer; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=7)
 
 Each framework plugs in through an adapter. The adapter takes the place of an Orchestrator in K9-AIF, so the Router sends
 it work as it would to any other. The dashed boxes are frameworks with no adapter in K9-AIF yet.
@@ -99,7 +99,7 @@ Prompt injection pattern detected: 'Ignore all previous instructions'
 
 You don't need another agent framework to use K9-AIF. It can run the whole application by itself:
 
-![The complete flow in K9-AIF alone: a request enters through the Router and goes to one of several Orchestrators, each with its Squads and their Agents; the shared enterprise services work at every layer; the models are below](../assets/images/blogs/k9aif_end_to_end.png?v=1)
+![The complete flow in K9-AIF alone: a request enters through the Router and goes to one of several Orchestrators, each with its Squads and their Agents; the shared enterprise services work at every layer; the models are below](../assets/images/blogs/k9aif_end_to_end.png?v=2)
 
 The Router and the shared services are the same as before. K9-AIF's own layers take the place of the adapters and the agent
 frameworks. An application can have many Orchestrators, and the Router picks the one for the request. Each Orchestrator runs
