@@ -95,7 +95,7 @@ PermissionError: k9x_Shield blocked ingress [PromptInjectionCheck]:
 Prompt injection pattern detected: 'Ignore all previous instructions'
 ```
 
-## What each K9-AIF adapter covers
+## Who runs the agent loop
 
 Frameworks differ in who runs the agent loop: the cycle of asking the model, running the tool it wants, and asking again.
 
@@ -105,25 +105,14 @@ With the Claude and OpenAI SDKs, the SDK runs the loop and K9-AIF checks what go
 tools you register. Perplexity's Agent API runs the model and leaves the application's functions to the caller, so there
 K9-AIF runs the loop.
 
-A ✅ means the K9-AIF adapter does it. Anything else says what happens instead.
+With LangGraph, K9-AIF checks what goes into the graph and what comes out. A tool inside the graph is checked when you put
+one line of Python above it for the call, and one for what it returns. An
+[earlier post](/k9-aif-with-crewai-langgraph-claude-agent-sdk/) shows this in detail.
 
-| What K9-AIF does | Claude Agent SDK | OpenAI Agents SDK | Perplexity Agent API | LangGraph | Google ADK, Microsoft |
-|---|---|---|---|---|---|
-| **Checks the request** | ✅ | ✅ | ✅ | ✅ | No adapter yet |
-| **Checks a call to your tool, before it runs** | ✅ | ✅ | ✅ | One line per tool | No adapter yet |
-| **Checks what your tool returns** | ✅ | ✅ | ✅ | One line per tool | No adapter yet |
-| **Controls the vendor's built-in tools** | Not yet | ✅ Refused | ✅ Refused | One line per tool | No adapter yet |
-| **Checks the final answer** | ✅ | ✅ | ✅ | ✅ | No adapter yet |
-| **Applies Zero Trust**, when switched on | ✅ The session | ✅ The run and each agent | ✅ The run and each tool call | In your Orchestrator | No adapter yet |
-| **Picks the model** | You pick a Claude model | ✅ | ✅ | Your graph picks | No adapter yet |
-| **Records each model call** | Inside the SDK | ✅ | ✅ | Inside your graph | No adapter yet |
-| **Lets a tool stop for a person** | Not yet | ✅ | ✅ | ✅ | No adapter yet |
-
-"Not yet" for the Claude Agent SDK is about two things. Claude's built-in tools, such as reading a file, can run without
-K9-AIF's check. And a tool cannot yet stop the run for a person; that review belongs in the step before or after the agent.
-
-"One line per tool" means one line of Python above the tool for each of the two checks. An
-[earlier post](/k9-aif-with-crewai-langgraph-claude-agent-sdk/) shows the LangGraph adapter in detail.
+For the Claude Agent SDK, know two limits of the current PyPI release, 1.53.0. Claude's built-in tools, such as reading a
+file, can run without K9-AIF's check. And a tool cannot stop the run for a person; that review belongs in the step before
+or after the agent. In the code on GitHub the first is closed: the built-in tools are off, and no tool runs without
+K9-AIF's approval.
 
 Google ADK and Microsoft Agent Framework both document places where an adapter could connect
 ([ADK callbacks](https://adk.dev/callbacks/types-of-callbacks/),

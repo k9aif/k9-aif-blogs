@@ -9,7 +9,7 @@ tags: [K9-AIF, CrewAI, LangGraph, Claude Agent SDK, k9x Shield, Granite Guardian
 
 > **Correction, January 1, 2027.** This post says every tool call Claude makes is checked by K9-AIF. That is true for the tools
 > you register with the adapter. Claude's own built-in tools, such as reading a file, stay available and can run without that
-> check. [What each adapter covers](/who-approved-this-payout/#what-each-k9-aif-adapter-covers) has the current state.
+> check. [This newer post](/who-approved-this-payout/#who-runs-the-agent-loop) has the current state.
 {: .callout}
 
 Teams rarely start from a blank page. One team has a CrewAI crew in production, another built its workflow as a LangGraph graph, and a third standardized on Claude and the Claude Agent SDK. Rewriting all of them onto one framework isn't realistic, and it isn't necessary.
