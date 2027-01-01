@@ -9,20 +9,20 @@ rectangle "Enterprise request" as Req
 rectangle "K9-AIF: the enterprise layer                                                                                    " as K9 {
   rectangle "Router\n(who is asking, where it goes)" as Router
   rectangle "Shared enterprise services\nGovernance  |  Zero Trust  |  Human review\nModel routing  |  Integration  |  Audit trail" as Shared
-  rectangle "Adapter" as A1
+  rectangle "    Adapter    " as A1
   rectangle "Adapter" as A2
   rectangle "Adapter" as A3
   rectangle "Adapter" as A4
   rectangle "Your adapter" as A5 #line.dashed
 }
 
-rectangle "Claude\nAgent SDK" as F1
+rectangle "Claude\n     Agent SDK     " as F1
 rectangle "OpenAI\nAgents SDK" as F2
 rectangle "Perplexity\nAgent API" as F3
 rectangle "LangGraph" as F4
 rectangle "Google ADK,\nMicrosoft Agent\nFramework, ..." as F5 #line.dashed
 
-rectangle "Models\nfrom any provider, in the cloud or on your servers" as M
+rectangle "Models\n                          from any provider, in the cloud or on your servers                          " as M
 
 Req --> Router
 Router --> Shared
