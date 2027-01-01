@@ -63,10 +63,19 @@ payment systems and its audit department.
 
 ## The enterprise framework, along with your agent frameworks
 
-![A request enters K9-AIF through the Router and reaches each agent framework through an adapter; the shared enterprise services work at every layer; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=7)
+![A request enters K9-AIF through the Router and goes to an Orchestrator: a native one, which runs Squads and Agents inside K9-AIF, or an adapter for an agent framework; the shared enterprise services work at every layer; the models are below](../assets/images/blogs/enterprise_agent_frameworks.png?v=8)
 
-Each framework plugs in through an adapter. The adapter takes the place of an Orchestrator in K9-AIF, so the Router sends
-it work as it would to any other. The dashed boxes are frameworks with no adapter in K9-AIF yet.
+Key points:
+
+- **K9-AIF is complete on its own.** It is an end-to-end enterprise framework: its native Orchestrators, Squads and Agents, on
+  the left, take a request all the way to the model. No other agent framework is required.
+- **The agent frameworks you like are welcome.** Bring one or several. Each plugs in through an adapter, which is an
+  Orchestrator too, and works next to the native ones.
+- **One Router for all of them.** It picks the right Orchestrator based on the intent of the request.
+- **The same shared services for all of them.** They are down the side because they are not a single step: each layer uses the
+  ones it needs.
+
+The dashed boxes are frameworks with no adapter in K9-AIF yet.
 In the code the four adapters shown here are `K9ClaudeAgentSDKAdapter`, `K9OpenAIAgentsAdapter`, `K9PerplexityAgentAdapter` and
 `K9LangGraphAdapter`.
 
@@ -95,15 +104,7 @@ PermissionError: k9x_Shield blocked ingress [PromptInjectionCheck]:
 Prompt injection pattern detected: 'Ignore all previous instructions'
 ```
 
-## The complete flow in native K9-AIF
-
-![The complete flow in native K9-AIF: a request enters through the Router and goes to one of several Orchestrators, each with its Squads and their Agents; the shared enterprise services work at every layer; the models are below](../assets/images/blogs/k9aif_end_to_end.png?v=3)
-
-The Router picks the right Orchestrator based on the intent of the request. The Orchestrator runs its Squads, and each Squad
-runs its Agents. The [framework's documentation](https://github.com/k9aif/k9-aif-framework) has the details.
-
-In both diagrams the shared services are down the side because they are not a single step: they work at every layer, whichever
-way you build.
+## What you can see at every layer
 
 **Simple, open and transparent.** Every layer of K9-AIF is open to see, and the code is open source. The only part you cannot
 see into is the model itself: you see which model was called and why, but not what happens inside it.
@@ -120,7 +121,7 @@ reports under the same trace id:
 | **Model call** | Which model was picked and why, the tokens and the time |
 | **Rule and person** | The rule that decided, and who approved |
 
-Both ways can work side by side, under the same policies: K9-AIF's own agents in one flow, an agent framework in another.
+The [framework's documentation](https://github.com/k9aif/k9-aif-framework) has the details.
 
 ## Who runs the agent loop
 
@@ -132,19 +133,17 @@ With the Claude and OpenAI SDKs, the SDK runs the loop and K9-AIF checks what go
 tools you register. Perplexity's Agent API runs the model and leaves the application's functions to the caller, so there
 K9-AIF runs the loop.
 
+With the Claude Agent SDK, Claude's built-in tools are off and no tool runs without K9-AIF's approval. A tool can also stop
+the run for a person. Both need k9-aif 1.54.0 or later.
+
 With LangGraph, K9-AIF checks what goes into the graph and what comes out. A tool inside the graph is checked when you put
 one line of Python above it for the call, and one for what it returns. An
 [earlier post](/k9-aif-with-crewai-langgraph-claude-agent-sdk/) shows this in detail.
-
-With the Claude Agent SDK, Claude's built-in tools are off and no tool runs without K9-AIF's approval. A tool can also stop
-the run for a person. Both need k9-aif 1.54.0 or later.
 
 Google ADK and Microsoft Agent Framework both document places where an adapter could connect
 ([ADK callbacks](https://adk.dev/callbacks/types-of-callbacks/),
 [Microsoft middleware](https://learn.microsoft.com/en-us/agent-framework/agents/middleware/)). I have not built or tested
 those two.
-
-The model's own reasoning stays inside the model, whichever framework runs it. K9-AIF governs what an agent does.
 
 With Perplexity, the request, the tool results and the answer go to Perplexity and the company behind the chosen model.
 Data that must stay on your premises should not take that path. A request marked confidential is refused unless you have
@@ -152,7 +151,7 @@ cleared a model for it.
 
 ## How the Perplexity adapter was built
 
-The Perplexity adapter is new in 1.54.0.
+The Perplexity adapter is new in k9-aif 1.54.0.
 
 ![Class diagram: K9-AIF provides BaseOrchestrator, BaseAdapter and BaseAgentAdapter; PerplexityAgentOrchestratorAdapter extends BaseAgentAdapter and calls the Perplexity SDK](../assets/images/blogs/perplexity_adapter_inheritance.png?v=1)
 
@@ -174,7 +173,7 @@ without changing the policy.
 This first version is tested with Perplexity's own SDK against a scripted server, and has not yet been run against the live
 service.
 
-## How it stays current
+## How K9-AIF stays current
 
 A list of security checks is out of date the day it is finished. **K9X Sentinel**, a companion to K9-AIF, is built to read
 every day what security teams follow, Zscaler ThreatLabz, OWASP and MITRE ATLAS among them, and to compare it with what the
@@ -189,7 +188,7 @@ More in [K9X Inspector and K9X Sentinel](/k9x-inspector-and-sentinel-protected-c
 
 ## What changes when a framework changes
 
-Agent frameworks will keep improving, and teams will move between them. When one does, its adapter changes. The policy, the
+Agent frameworks will keep improving, and teams will move between them. When a framework changes, its adapter changes. The policy, the
 approval rules, the identity checks and the record stay where they are.
 
 So when the auditor asks who approved the payout, and under which policy, there is one place to look, and one answer.
