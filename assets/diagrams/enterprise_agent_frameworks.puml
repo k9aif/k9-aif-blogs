@@ -22,6 +22,8 @@ rectangle "Perplexity\nAgent API" as F3
 rectangle "LangGraph" as F4
 rectangle "Google ADK,\nMicrosoft Agent\nFramework, ..." as F5 #line.dashed
 
+rectangle "Models\nfrom any provider, in the cloud or on your servers" as M
+
 Req --> Router
 Router --> Shared
 Shared --> A1
@@ -34,4 +36,9 @@ A2 --> F2
 A3 --> F3
 A4 --> F4
 A5 ..> F5
+F1 --> M
+F2 --> M
+F3 --> M
+F4 --> M
+F5 ..> M
 @enduml
