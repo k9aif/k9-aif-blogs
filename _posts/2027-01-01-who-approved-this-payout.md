@@ -71,6 +71,10 @@ Key points:
   the left, take a request all the way to the model. No other agent framework is required.
 - **The agent frameworks you like are welcome.** Bring one or several. Each plugs in through an adapter, which is an
   Orchestrator too, and works next to the native ones.
+- **You choose who decides which agent runs next.** With an adapter, the agent framework decides, so no Squad is required. With
+  a Squad, you decide. The OpenAI Agents SDK calls this
+  [orchestrating via code](https://openai.github.io/openai-agents-python/multi_agent/), and its agents can run as steps in a
+  K9-AIF Squad.
 - **One Router for all of them.** It picks the right Orchestrator based on the intent of the request.
 - **The same shared services for all of them.** They are down the side because they are not a single step: each layer uses the
   ones it needs.
