@@ -58,7 +58,7 @@ audit department.
 
 ## Where it sits
 
-![A request enters K9-AIF through the Router, passes the shared enterprise services, and reaches each agent framework through an adapter; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=3)
+![A request enters K9-AIF through the Router, passes the shared enterprise services, and reaches each agent framework through an adapter; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=4)
 
 Each framework plugs in through an adapter. The adapter takes the place of an Orchestrator in K9-AIF, so the Router sends
 it work as it would to any other. The dashed boxes are frameworks with no adapter in K9-AIF yet.
