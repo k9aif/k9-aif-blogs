@@ -53,6 +53,11 @@ The rule and the approval belong to K9-AIF, not to the agent. Whichever framewor
 
 Zero Trust, signed identity and the record are switched on in configuration; they are not on by default.
 
+> These frameworks have their own guardrails, approvals and tracing, and some vendors now offer governance across frameworks
+> too. K9-AIF brings policy, signed identity, human review, business rules and the audit record together in one open-source
+> framework, with your choice of agent framework underneath.
+{: .callout}
+
 None of this replaces an agent framework. An enterprise needs both, the way a bank needs its payment systems and its
 audit department.
 
@@ -90,39 +95,45 @@ PermissionError: k9x_Shield blocked ingress [PromptInjectionCheck]:
 Prompt injection pattern detected: 'Ignore all previous instructions'
 ```
 
-## What K9-AIF checks in each one
+## What each K9-AIF adapter covers
 
 Frameworks differ in who runs the agent loop: the cycle of asking the model, running the tool it wants, and asking again.
 
-![Two arrangements: the SDK runs the loop and K9-AIF checks each action, or K9-AIF runs the loop itself](../assets/images/blogs/who_runs_the_loop.png)
+![Two arrangements: the SDK runs the loop and K9-AIF checks each action, or K9-AIF runs the loop itself](../assets/images/blogs/who_runs_the_loop.png?v=2)
 
-With the Claude and OpenAI SDKs, the SDK runs the loop and K9-AIF checks what goes in, what comes out and every tool call
-by the main agent. Perplexity's Agent API runs the model and leaves the application's functions to the caller, so there K9-AIF runs
-the loop.
+With the Claude and OpenAI SDKs, the SDK runs the loop and K9-AIF checks what goes in, what comes out and the calls to the
+tools you register. Perplexity's Agent API runs the model and leaves the application's functions to the caller, so there
+K9-AIF runs the loop.
 
-| | Claude Agent SDK | OpenAI Agents SDK | Perplexity Agent API | LangGraph | Google ADK | Microsoft Agent Framework |
-|---|---|---|---|---|---|---|
-| **K9-AIF adapter** | Yes | Yes | New, on GitHub | Yes | Not yet | Not yet |
-| **Who runs the loop** | The SDK | The SDK | K9-AIF | Your graph | The ADK | The framework, in your application |
-| **Request and final answer** | Checked | Checked | Checked | Checked | Possible, in an adapter | Possible, in an adapter |
-| **Tool call, before it runs** | Checked | Checked | Checked | When you mark the tool | Possible: before-tool callback | Possible: function middleware |
-| **Tool result** | Checked | Checked | Checked | When you mark the tool | Possible: after-tool callback | Possible: function middleware |
-| **Each model call** | Inside the SDK | Recorded, reply checked | Recorded, reply checked | Inside your graph | Possible: model callbacks | Possible: chat middleware |
-| **Who picks the model** | You, among Claude models | K9 Model Router | K9 Model Router | Your graph | You, from several providers | You, from several providers |
+A ✅ means the K9-AIF adapter does it. Anything else says what happens instead.
 
-"Mark the tool" means one line of Python above it for each of the two checks. An
+| What K9-AIF does | Claude Agent SDK | OpenAI Agents SDK | Perplexity Agent API | LangGraph | Google ADK, Microsoft |
+|---|---|---|---|---|---|
+| **Checks the request** | ✅ | ✅ | ✅ | ✅ | No adapter yet |
+| **Checks a call to your tool, before it runs** | ✅ | ✅ | ✅ | One line per tool | No adapter yet |
+| **Checks what your tool returns** | ✅ | ✅ | ✅ | One line per tool | No adapter yet |
+| **Controls the vendor's built-in tools** | Not yet | ✅ Refused | ✅ Refused | One line per tool | No adapter yet |
+| **Checks the final answer** | ✅ | ✅ | ✅ | ✅ | No adapter yet |
+| **Applies Zero Trust**, when switched on | ✅ The session | ✅ The run and each agent | ✅ The run and each tool call | In your Orchestrator | No adapter yet |
+| **Picks the model** | You pick a Claude model | ✅ | ✅ | Your graph picks | No adapter yet |
+| **Records each model call** | Inside the SDK | ✅ | ✅ | Inside your graph | No adapter yet |
+| **Lets a tool stop for a person** | Not yet | ✅ | ✅ | ✅ | No adapter yet |
+
+"Not yet" for the Claude Agent SDK is about two things. Claude's built-in tools, such as reading a file, can run without
+K9-AIF's check. And a tool cannot yet stop the run for a person; that review belongs in the step before or after the agent.
+
+"One line per tool" means one line of Python above the tool for each of the two checks. An
 [earlier post](/k9-aif-with-crewai-langgraph-claude-agent-sdk/) shows the LangGraph adapter in detail.
 
-"Possible" means the framework's own documentation describes a place to connect
-([ADK callbacks](https://adk.dev/callbacks/types-of-callbacks/), [ADK models](https://adk.dev/agents/models/),
-[Microsoft middleware](https://learn.microsoft.com/en-us/agent-framework/agents/middleware/),
-[Microsoft providers](https://learn.microsoft.com/en-us/agent-framework/agents/providers/)). I have not built or tested
+Google ADK and Microsoft Agent Framework both document places where an adapter could connect
+([ADK callbacks](https://adk.dev/callbacks/types-of-callbacks/),
+[Microsoft middleware](https://learn.microsoft.com/en-us/agent-framework/agents/middleware/)). I have not built or tested
 those two.
 
 The Perplexity adapter is new: it is on GitHub and not yet in a PyPI release. It is tested with Perplexity's own SDK against a
 scripted server, and has not yet been run against the live service.
 
-The model's own reasoning stays inside the model in every column. K9-AIF governs what an agent does.
+The model's own reasoning stays inside the model, whichever framework runs it. K9-AIF governs what an agent does.
 
 With Perplexity, the request, the tool results and the answer go to Perplexity and the company behind the chosen model.
 Data that must stay on your premises should not take that path. A request marked confidential is refused unless you have
@@ -156,4 +167,5 @@ So when the auditor asks who approved the payout, and under which policy, there 
 - K9X Sentinel: [sentinel.k9x.ai](https://sentinel.k9x.ai)
 - [Release notes](https://github.com/k9aif/k9-aif-framework/blob/main/CHANGELOG.md) for 1.14.0 and 1.44.0
 - Zscaler ThreatLabz: [zscaler.com/threatlabz](https://www.zscaler.com/threatlabz); MITRE ATLAS: [atlas.mitre.org](https://atlas.mitre.org); OWASP GenAI: [genai.owasp.org](https://genai.owasp.org)
+- Governance across frameworks from vendors: [Microsoft agent controls](https://learn.microsoft.com/en-us/azure/foundry/agent-controls/overview) (preview), [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html); both read on January 1, 2027
 - Perplexity Agent API: [models](https://docs.perplexity.ai/docs/agent-api/models)

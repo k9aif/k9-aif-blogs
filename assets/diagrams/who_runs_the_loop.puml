@@ -14,7 +14,7 @@ rectangle "K9-AIF runs the loop\n(Perplexity Agent API)" as R {
 }
 
 rectangle "The SDK runs the loop\n(Claude Agent SDK, OpenAI Agents SDK)" as L {
-  rectangle "K9-AIF\nchecks the request, each tool call,\neach tool result, the answer" as K1
+  rectangle "K9-AIF\nchecks the request, each call to your tools,\neach tool result, the answer" as K1
   rectangle "Agent SDK\nthe loop and the model calls" as S1
   rectangle "Your tools" as T1
   K1 --> S1 : checked request

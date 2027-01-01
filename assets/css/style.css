@@ -78,6 +78,9 @@
   border-radius: 0 var(--radius) var(--radius) 0; color: var(--ink);
 }
 .blog-body blockquote > * + * { margin-top: .6em; }
+.blog-body blockquote.callout {
+  padding: 18px 22px; border: 1px solid var(--accent); border-left-width: 5px; border-radius: var(--radius);
+}
 .blog-body hr { border: none; border-top: 1px solid var(--line); margin: 2.2em 0; }
 .blog-body img, .blog-body video { max-width: 100%; height: auto; border-radius: 8px; margin-left: auto; margin-right: auto; }
 .blog-body iframe { max-width: 100%; }

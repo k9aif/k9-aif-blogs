@@ -5,6 +5,11 @@ date: 2026-07-26
 author: Ravi Natarajan
 ---
 
+> **Correction, January 1, 2027.** This post says every tool call Claude makes is checked by K9-AIF. That is true for the tools
+> you register with the adapter. Claude's own built-in tools, such as reading a file, stay available and can run without that
+> check. [What each adapter covers](/who-approved-this-payout/#what-each-k9-aif-adapter-covers) has the current state.
+{: .callout}
+
 I'd been reading Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) alongside the Claude Agent SDK docs, mostly just to understand how Anthropic itself thinks about agent design. Somewhere in there I noticed the obvious thing that's easy to skip past: the Agent SDK only works with Claude models. Not "Claude by default." Claude, full stop.
 
 That's a reasonable design choice for Anthropic's own SDK. But it's exactly the kind of detail that matters if you're building on K9-AIF, where every other integration point (native agents, CrewAI crews) is provider-agnostic by construction. So the question I actually sat with was narrower than "should we use the Claude Agent SDK": it was, for an organization standardizing on Claude, migrating or modernizing onto it, how would K9-AIF blend this SDK in without quietly giving up what the framework is for?
