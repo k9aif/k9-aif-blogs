@@ -109,17 +109,15 @@ With LangGraph, K9-AIF checks what goes into the graph and what comes out. A too
 one line of Python above it for the call, and one for what it returns. An
 [earlier post](/k9-aif-with-crewai-langgraph-claude-agent-sdk/) shows this in detail.
 
-For the Claude Agent SDK, know two limits of the current PyPI release, 1.53.0. Claude's built-in tools, such as reading a
-file, can run without K9-AIF's check. And a tool cannot stop the run for a person; that review belongs in the step before
-or after the agent. In the code on GitHub the first is closed: the built-in tools are off, and no tool runs without
-K9-AIF's approval.
+With the Claude Agent SDK, Claude's built-in tools are off and no tool runs without K9-AIF's approval. A tool can also stop
+the run for a person. Both need k9-aif 1.54.0 or later.
 
 Google ADK and Microsoft Agent Framework both document places where an adapter could connect
 ([ADK callbacks](https://adk.dev/callbacks/types-of-callbacks/),
 [Microsoft middleware](https://learn.microsoft.com/en-us/agent-framework/agents/middleware/)). I have not built or tested
 those two.
 
-The Perplexity adapter is new: it is on GitHub and not yet in a PyPI release. It is tested with Perplexity's own SDK against a
+The Perplexity adapter is new in 1.54.0. It is tested with Perplexity's own SDK against a
 scripted server, and has not yet been run against the live service.
 
 The model's own reasoning stays inside the model, whichever framework runs it. K9-AIF governs what an agent does.

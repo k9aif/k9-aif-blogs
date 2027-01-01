@@ -6,8 +6,9 @@ author: Ravi Natarajan
 ---
 
 > **Correction, January 1, 2027.** This post says every tool call Claude makes is checked by K9-AIF. That is true for the tools
-> you register with the adapter. Claude's own built-in tools, such as reading a file, stay available and can run without that
-> check. [This newer post](/who-approved-this-payout/#who-runs-the-agent-loop) has the current state.
+> you register with the adapter. Through k9-aif 1.53.0, Claude's own built-in tools, such as reading a file, stayed available and
+> could run without that check. Since 1.54.0 they are off, and no tool runs without K9-AIF's approval.
+> [This newer post](/who-approved-this-payout/#who-runs-the-agent-loop) has the current state.
 {: .callout}
 
 I'd been reading Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) alongside the Claude Agent SDK docs, mostly just to understand how Anthropic itself thinks about agent design. Somewhere in there I noticed the obvious thing that's easy to skip past: the Agent SDK only works with Claude models. Not "Claude by default." Claude, full stop.
