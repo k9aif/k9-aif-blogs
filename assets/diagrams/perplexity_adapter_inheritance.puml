@@ -1,0 +1,19 @@
+@startuml perplexity_adapter_inheritance
+title The framework provides the contracts, the adapter implements them
+skinparam dpi 150
+hide circle
+hide members
+
+package "K9-AIF provides the contracts" {
+  abstract class "BaseOrchestrator\ngovernance, Zero Trust, human review" as O
+  abstract class "BaseAdapter\ntranslates input and output" as A
+  abstract class "BaseAgentAdapter\none governed flow, one approval point for tools" as AA
+}
+class "PerplexityAgentOrchestratorAdapter\nimplements them, and runs the tool loop" as P
+class "Perplexity SDK\nAgent API" as SDK
+
+O <|-- AA
+A <|-- AA
+AA <|-- P
+P ..> SDK : calls
+@enduml

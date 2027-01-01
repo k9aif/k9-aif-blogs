@@ -117,14 +117,35 @@ Google ADK and Microsoft Agent Framework both document places where an adapter c
 [Microsoft middleware](https://learn.microsoft.com/en-us/agent-framework/agents/middleware/)). I have not built or tested
 those two.
 
-The Perplexity adapter is new in 1.54.0. It is tested with Perplexity's own SDK against a
-scripted server, and has not yet been run against the live service.
-
 The model's own reasoning stays inside the model, whichever framework runs it. K9-AIF governs what an agent does.
 
 With Perplexity, the request, the tool results and the answer go to Perplexity and the company behind the chosen model.
 Data that must stay on your premises should not take that path. A request marked confidential is refused unless you have
 cleared a model for it.
+
+## How the Perplexity adapter was built
+
+The Perplexity adapter is new in 1.54.0.
+
+![Class diagram: K9-AIF provides BaseOrchestrator, BaseAdapter and BaseAgentAdapter; PerplexityAgentOrchestratorAdapter extends BaseAgentAdapter and calls the Perplexity SDK](../assets/images/blogs/perplexity_adapter_inheritance.png?v=1)
+
+This is what a framework is for. K9-AIF provided the contracts. The adapter implemented them and connected Perplexity's SDK:
+
+| The contracts bring | The adapter adds |
+|---|---|
+| The order of the checks: Zero Trust when it is on, the request, the agent, the answer | The calls to Perplexity's Agent API |
+| One approval point for every tool call | The tool loop, which asks that approval point before each call |
+| A review raised in a tool stops the run and reaches the Orchestrator's caller | The translation of tools, results and answers to Perplexity's format |
+
+The adapter has no policy of its own. It cannot skip the checks either: the agent starts only inside the governed flow.
+The Claude, OpenAI and LangGraph adapters extend the same `BaseAgentAdapter`, and so can one you write.
+
+The idea is not new. Object-oriented analysis and design taught it decades before AI agents: agree on the contract first, then
+let each part implement it. In the rush to build agents it is easy to overlook, and it is what lets a new framework plug in
+without changing the policy.
+
+This first version is tested with Perplexity's own SDK against a scripted server, and has not yet been run against the live
+service.
 
 ## How it stays current
 
