@@ -58,12 +58,12 @@ Zero Trust, signed identity and the record are switched on in configuration; the
 > framework, with your choice of agent framework underneath.
 {: .callout}
 
-None of this replaces an agent framework. An enterprise needs both, the way a bank needs its payment systems and its
-audit department.
+If your teams already use an agent framework, none of this replaces it. The two work together, the way a bank needs its
+payment systems and its audit department.
 
 ## Where it sits
 
-![A request enters K9-AIF through the Router, passes the shared enterprise services, and reaches each agent framework through an adapter; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=5)
+![A request enters K9-AIF through the Router and reaches each agent framework through an adapter; the shared enterprise services work at every layer; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=6)
 
 Each framework plugs in through an adapter. The adapter takes the place of an Orchestrator in K9-AIF, so the Router sends
 it work as it would to any other. The dashed boxes are frameworks with no adapter in K9-AIF yet.
@@ -94,6 +94,37 @@ any model is called:
 PermissionError: k9x_Shield blocked ingress [PromptInjectionCheck]:
 Prompt injection pattern detected: 'Ignore all previous instructions'
 ```
+
+## The complete flow in K9-AIF alone
+
+You don't need another agent framework to use K9-AIF. It can run the whole application by itself:
+
+![The complete flow in K9-AIF alone: a request enters through the Router and goes to one of several Orchestrators, each with its Squads and their Agents; the shared enterprise services work at every layer; the models are below](../assets/images/blogs/k9aif_end_to_end.png?v=1)
+
+The Router and the shared services are the same as before. K9-AIF's own layers take the place of the adapters and the agent
+frameworks. An application can have many Orchestrators, and the Router picks the one for the request. Each Orchestrator runs
+its Squads and stops the flow when a person must decide. A Squad runs its Agents in the order written in YAML. The Agents do
+the work, and reach a model only through the K9 Model Router.
+
+The shared services are drawn down the side because they are not a single step: they work across the layers, from the Router
+to the Agents.
+
+**Simple, open and transparent.** Every layer of K9-AIF is open to see, and the code is open source. The only part you cannot
+see into is the model itself: you see which model was called and why, but not what happens inside it.
+
+This comes in addition to the governance and Zero Trust around the whole flow. With the record switched on, each layer
+reports under the same trace id:
+
+| Layer | What the record shows |
+|---|---|
+| **Router** | The request came in, and how it ended |
+| **Orchestrator** | The flow started, stopped for a person, and went on |
+| **Squad** | Its run, from start to end |
+| **Agent** | Each agent's run, and what stopped it if it was stopped |
+| **Model call** | Which model was picked and why, the tokens and the time |
+| **Rule and person** | The rule that decided, and who approved |
+
+Both ways can work side by side, under the same policies: K9-AIF's own agents in one flow, an agent framework in another.
 
 ## Who runs the agent loop
 

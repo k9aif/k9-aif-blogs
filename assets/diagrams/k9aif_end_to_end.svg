@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 852" width="1270" height="852" font-family="Noto Sans, Open Sans, DejaVu Sans, sans-serif" font-size="18.5" fill="#000"><defs><marker id="a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L12 6 L0 12 L3.5 6 Z" fill="#181818"/></marker></defs><rect width="1270" height="852" fill="#fff"/>
+<text x="635" y="34" text-anchor="middle" font-weight="700" font-size="21">The complete flow in K9-AIF alone</text>
+<rect x="30" y="140" width="1210" height="550" rx="6" fill="none" stroke="#181818" stroke-width="1.8"/>
+<text x="46" y="168" font-weight="700" font-size="20">K9-AIF: every layer</text>
+<rect x="400.0" y="62" width="240" height="50" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="520" y="93.5" text-anchor="middle">Enterprise request</text>
+<path d="M520 112 V197" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="340.0" y="200" width="360" height="76" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="520" y="232.0" text-anchor="middle">Router</text>
+<text x="520" y="257.0" text-anchor="middle">(who is asking, where it goes)</text>
+<rect x="1018.0" y="200" width="206" height="466" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="1121" y="318.0" text-anchor="middle">Shared enterprise</text>
+<text x="1121" y="345.0" text-anchor="middle">services,</text>
+<text x="1121" y="372.0" text-anchor="middle">at every layer</text>
+<text x="1121" y="426.0" text-anchor="middle">Governance</text>
+<text x="1121" y="453.0" text-anchor="middle">Zero Trust</text>
+<text x="1121" y="480.0" text-anchor="middle">Human review</text>
+<text x="1121" y="507.0" text-anchor="middle">Model routing</text>
+<text x="1121" y="534.0" text-anchor="middle">Integration</text>
+<text x="1121" y="561.0" text-anchor="middle">Audit trail</text>
+<path d="M520 276 V326 H180 V377" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="45.0" y="380" width="270" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="180" y="407.0" text-anchor="middle">Orchestrator</text>
+<text x="180" y="432.0" text-anchor="middle">(runs its squads)</text>
+<path d="M180 446 V487" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="45.0" y="490" width="270" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="180" y="517.0" text-anchor="middle">Squads</text>
+<text x="180" y="542.0" text-anchor="middle">(their steps, in order)</text>
+<path d="M180 556 V597" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="45.0" y="600" width="270" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="180" y="627.0" text-anchor="middle">Agents</text>
+<text x="180" y="652.0" text-anchor="middle">(each one governed)</text>
+<path d="M180 666 V747" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M520 276 V377" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="385.0" y="380" width="270" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="520" y="407.0" text-anchor="middle">Orchestrator</text>
+<text x="520" y="432.0" text-anchor="middle">(runs its squads)</text>
+<path d="M520 446 V487" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="385.0" y="490" width="270" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="520" y="517.0" text-anchor="middle">Squads</text>
+<text x="520" y="542.0" text-anchor="middle">(their steps, in order)</text>
+<path d="M520 556 V597" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="385.0" y="600" width="270" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="520" y="627.0" text-anchor="middle">Agents</text>
+<text x="520" y="652.0" text-anchor="middle">(each one governed)</text>
+<path d="M520 666 V747" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M520 276 V326 H860 V377" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="725.0" y="380" width="270" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="860" y="407.0" text-anchor="middle">Orchestrator</text>
+<text x="860" y="432.0" text-anchor="middle">(runs its squads)</text>
+<path d="M860 446 V487" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="725.0" y="490" width="270" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="860" y="517.0" text-anchor="middle">Squads</text>
+<text x="860" y="542.0" text-anchor="middle">(their steps, in order)</text>
+<path d="M860 556 V597" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="725.0" y="600" width="270" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="860" y="627.0" text-anchor="middle">Agents</text>
+<text x="860" y="652.0" text-anchor="middle">(each one governed)</text>
+<path d="M860 666 V747" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="30.0" y="750" width="1210" height="84" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="635" y="786.0" text-anchor="middle">Models</text>
+<text x="635" y="811.0" text-anchor="middle">from any provider, in the cloud or on your servers</text>
+</svg>

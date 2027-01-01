@@ -1,64 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 912" width="1040" height="912" font-family="Noto Sans, Open Sans, DejaVu Sans, sans-serif" font-size="18.5" fill="#000"><defs><marker id="a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L12 6 L0 12 L3.5 6 Z" fill="#181818"/></marker></defs><rect width="1040" height="912" fill="#fff"/>
-<text x="520" y="34" text-anchor="middle" font-weight="700" font-size="21">One enterprise layer, many agent frameworks</text>
-<rect x="30" y="140" width="980" height="480" rx="6" fill="none" stroke="#181818" stroke-width="1.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 762" width="1270" height="762" font-family="Noto Sans, Open Sans, DejaVu Sans, sans-serif" font-size="18.5" fill="#000"><defs><marker id="a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L12 6 L0 12 L3.5 6 Z" fill="#181818"/></marker></defs><rect width="1270" height="762" fill="#fff"/>
+<text x="635" y="34" text-anchor="middle" font-weight="700" font-size="21">One enterprise layer, many agent frameworks</text>
+<rect x="30" y="140" width="1210" height="330" rx="6" fill="none" stroke="#181818" stroke-width="1.8"/>
 <text x="46" y="168" font-weight="700" font-size="20">K9-AIF: the enterprise layer</text>
-<rect x="400" y="62" width="240" height="50" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="520.0" y="93.5" text-anchor="middle">Enterprise request</text>
-<rect x="340" y="200" width="360" height="76" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="520.0" y="232.0" text-anchor="middle">Router</text>
-<text x="520.0" y="257.0" text-anchor="middle">(who is asking, where it goes)</text>
-<rect x="250" y="320" width="540" height="104" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="520.0" y="353.5" text-anchor="middle">Shared enterprise services</text>
-<text x="520.0" y="378.5" text-anchor="middle">Governance &#160;|&#160; Zero Trust &#160;|&#160; Human review</text>
-<text x="520.0" y="403.5" text-anchor="middle">Model routing &#160;|&#160; Integration &#160;|&#160; Audit trail</text>
+<rect x="400.0" y="62" width="240" height="50" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="520" y="93.5" text-anchor="middle">Enterprise request</text>
 <path d="M520 112 V197" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<path d="M520 276 V317" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<path d="M520 424 V476 H130 V527" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<path d="M520 424 V476 H325 V527" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<path d="M520 424 V527" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<path d="M520 424 V476 H715 V527" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<path d="M715 476 H910 V527" fill="none" stroke="#181818" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#a)"/>
-<rect x="45.0" y="530" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="130.0" y="557" text-anchor="middle">Claude</text>
-<text x="130.0" y="582" text-anchor="middle">adapter</text>
-<path d="M130 596 V657" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="45.0" y="660" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="130.0" y="702.0" text-anchor="middle">Claude</text>
-<text x="130.0" y="727.0" text-anchor="middle">Agent SDK</text>
-<path d="M130 756 V807" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="240.0" y="530" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="325.0" y="557" text-anchor="middle">OpenAI</text>
-<text x="325.0" y="582" text-anchor="middle">adapter</text>
-<path d="M325 596 V657" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="240.0" y="660" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="325.0" y="702.0" text-anchor="middle">OpenAI</text>
-<text x="325.0" y="727.0" text-anchor="middle">Agents SDK</text>
-<path d="M325 756 V807" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="435.0" y="530" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="520.0" y="557" text-anchor="middle">Perplexity</text>
-<text x="520.0" y="582" text-anchor="middle">adapter</text>
-<path d="M520 596 V657" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="435.0" y="660" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="520.0" y="702.0" text-anchor="middle">Perplexity</text>
-<text x="520.0" y="727.0" text-anchor="middle">Agent API</text>
-<path d="M520 756 V807" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="630.0" y="530" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="715.0" y="557" text-anchor="middle">LangGraph</text>
-<text x="715.0" y="582" text-anchor="middle">adapter</text>
-<path d="M715 596 V657" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="630.0" y="660" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="715.0" y="714.5" text-anchor="middle">LangGraph</text>
-<path d="M715 756 V807" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="825.0" y="530" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3" stroke-dasharray="8 6"/>
-<text x="910.0" y="557" text-anchor="middle">Your</text>
-<text x="910.0" y="582" text-anchor="middle">adapter</text>
-<path d="M910 596 V657" fill="none" stroke="#181818" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#a)"/>
-<rect x="825.0" y="660" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3" stroke-dasharray="8 6"/>
-<text x="910.0" y="689.5" text-anchor="middle">Google ADK,</text>
-<text x="910.0" y="714.5" text-anchor="middle">Microsoft Agent</text>
-<text x="910.0" y="739.5" text-anchor="middle">Framework, ...</text>
-<path d="M910 756 V807" fill="none" stroke="#181818" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#a)"/>
-<rect x="30" y="810" width="980" height="84" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
-<text x="520.0" y="846.0" text-anchor="middle">Models</text>
-<text x="520.0" y="871.0" text-anchor="middle">from any provider, in the cloud or on your servers</text>
+<rect x="340.0" y="200" width="360" height="76" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="520" y="232.0" text-anchor="middle">Router</text>
+<text x="520" y="257.0" text-anchor="middle">(who is asking, where it goes)</text>
+<rect x="1018.0" y="200" width="206" height="246" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="1121" y="235.0" text-anchor="middle">Shared enterprise</text>
+<text x="1121" y="256.0" text-anchor="middle">services,</text>
+<text x="1121" y="277.0" text-anchor="middle">at every layer</text>
+<text x="1121" y="319.0" text-anchor="middle">Governance</text>
+<text x="1121" y="340.0" text-anchor="middle">Zero Trust</text>
+<text x="1121" y="361.0" text-anchor="middle">Human review</text>
+<text x="1121" y="382.0" text-anchor="middle">Model routing</text>
+<text x="1121" y="403.0" text-anchor="middle">Integration</text>
+<text x="1121" y="424.0" text-anchor="middle">Audit trail</text>
+<path d="M520 276 V326 H130 V377" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="45.0" y="380" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="130" y="407.0" text-anchor="middle">Claude</text>
+<text x="130" y="432.0" text-anchor="middle">adapter</text>
+<path d="M130 446 V507" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="45.0" y="510" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="130" y="552.0" text-anchor="middle">Claude</text>
+<text x="130" y="577.0" text-anchor="middle">Agent SDK</text>
+<path d="M130 606 V657" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M520 276 V326 H325 V377" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="240.0" y="380" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="325" y="407.0" text-anchor="middle">OpenAI</text>
+<text x="325" y="432.0" text-anchor="middle">adapter</text>
+<path d="M325 446 V507" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="240.0" y="510" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="325" y="552.0" text-anchor="middle">OpenAI</text>
+<text x="325" y="577.0" text-anchor="middle">Agents SDK</text>
+<path d="M325 606 V657" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M520 276 V377" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="435.0" y="380" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="520" y="407.0" text-anchor="middle">Perplexity</text>
+<text x="520" y="432.0" text-anchor="middle">adapter</text>
+<path d="M520 446 V507" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="435.0" y="510" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="520" y="552.0" text-anchor="middle">Perplexity</text>
+<text x="520" y="577.0" text-anchor="middle">Agent API</text>
+<path d="M520 606 V657" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M520 276 V326 H715 V377" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="630.0" y="380" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="715" y="407.0" text-anchor="middle">LangGraph</text>
+<text x="715" y="432.0" text-anchor="middle">adapter</text>
+<path d="M715 446 V507" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="630.0" y="510" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="715" y="564.5" text-anchor="middle">LangGraph</text>
+<path d="M715 606 V657" fill="none" stroke="#181818" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M715 326 H910 V377" fill="none" stroke="#181818" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#a)"/>
+<rect x="825.0" y="380" width="170" height="66" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3" stroke-dasharray="8 6"/>
+<text x="910" y="407.0" text-anchor="middle">Your</text>
+<text x="910" y="432.0" text-anchor="middle">adapter</text>
+<path d="M910 446 V507" fill="none" stroke="#181818" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#a)"/>
+<rect x="825.0" y="510" width="170" height="96" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3" stroke-dasharray="8 6"/>
+<text x="910" y="539.5" text-anchor="middle">Google ADK,</text>
+<text x="910" y="564.5" text-anchor="middle">Microsoft Agent</text>
+<text x="910" y="589.5" text-anchor="middle">Framework, ...</text>
+<path d="M910 606 V657" fill="none" stroke="#181818" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#a)"/>
+<rect x="30.0" y="660" width="1210" height="84" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>
+<text x="635" y="696.0" text-anchor="middle">Models</text>
+<text x="635" y="721.0" text-anchor="middle">from any provider, in the cloud or on your servers</text>
 </svg>
