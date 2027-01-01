@@ -58,10 +58,12 @@ audit department.
 
 ## Where it sits
 
-![A request enters K9-AIF through the Router, passes the shared enterprise services, and reaches each agent framework through an adapter; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=4)
+![A request enters K9-AIF through the Router, passes the shared enterprise services, and reaches each agent framework through an adapter; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=5)
 
 Each framework plugs in through an adapter. The adapter takes the place of an Orchestrator in K9-AIF, so the Router sends
 it work as it would to any other. The dashed boxes are frameworks with no adapter in K9-AIF yet.
+In the code the four adapters are `K9ClaudeAgentSDKAdapter`, `K9OpenAIAgentsAdapter`, `K9PerplexityAgentAdapter` and
+`K9LangGraphAdapter`.
 
 Which models you can use depends on the framework: the Claude Agent SDK runs Claude models, and the others can use several
 providers.
