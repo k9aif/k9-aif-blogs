@@ -44,7 +44,7 @@ only to code. Check each one against this list before using it:
   they reach systems through MCP tools; behind the MCP server is a deterministic service, not an agent.
 - **Standard overview picture** (Ravi, 2027-01-01): shared enterprise services (governance, Zero Trust, human review, model
   routing, integration, audit trail) are a bar down the right side, beside every K9-AIF layer, never a step in the flow.
-  Show several Orchestrators under the Router. Start from `assets/diagrams/k9aif_end_to_end.svg` (K9-AIF alone) or
+  Show several Orchestrators under the Router. Start from `assets/diagrams/k9aif_end_to_end.svg` (native K9-AIF) or
   `enterprise_agent_frameworks.svg` (with agent frameworks), and keep the two matching.
 - The example itself must survive an experienced practitioner's first objection ("a 30-year-old
   system already does this"). If it doesn't, change the example, not the wording.

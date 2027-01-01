@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 852" width="1270" height="852" font-family="Noto Sans, Open Sans, DejaVu Sans, sans-serif" font-size="18.5" fill="#000"><defs><marker id="a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L12 6 L0 12 L3.5 6 Z" fill="#181818"/></marker></defs><rect width="1270" height="852" fill="#fff"/>
-<text x="635" y="28" text-anchor="middle" font-weight="700" font-size="21">The complete flow in K9-AIF alone</text>
+<text x="635" y="28" text-anchor="middle" font-weight="700" font-size="21">The complete flow in native K9-AIF</text>
 <rect x="30" y="140" width="1210" height="550" rx="6" fill="none" stroke="#181818" stroke-width="1.8"/>
 <text x="46" y="168" font-weight="700" font-size="20">K9-AIF: every layer</text>
 <rect x="340" y="48" width="360" height="64" rx="5" fill="#f1f1f1" stroke="#181818" stroke-width="1.3"/>

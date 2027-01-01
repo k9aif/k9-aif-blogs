@@ -95,19 +95,15 @@ PermissionError: k9x_Shield blocked ingress [PromptInjectionCheck]:
 Prompt injection pattern detected: 'Ignore all previous instructions'
 ```
 
-## The complete flow in K9-AIF alone
+## The complete flow in native K9-AIF
 
-You don't need another agent framework to use K9-AIF. It can run the whole application by itself:
+![The complete flow in native K9-AIF: a request enters through the Router and goes to one of several Orchestrators, each with its Squads and their Agents; the shared enterprise services work at every layer; the models are below](../assets/images/blogs/k9aif_end_to_end.png?v=3)
 
-![The complete flow in K9-AIF alone: a request enters through the Router and goes to one of several Orchestrators, each with its Squads and their Agents; the shared enterprise services work at every layer; the models are below](../assets/images/blogs/k9aif_end_to_end.png?v=2)
+The Router picks the right Orchestrator based on the intent of the request. The Orchestrator runs its Squads, and each Squad
+runs its Agents. The [framework's documentation](https://github.com/k9aif/k9-aif-framework) has the details.
 
-The Router and the shared services are the same as before. K9-AIF's own layers take the place of the adapters and the agent
-frameworks. An application can have many Orchestrators, and the Router picks the one for the request. Each Orchestrator runs
-its Squads and stops the flow when a person must decide. A Squad runs its Agents in the order written in YAML. The Agents do
-the work, and reach a model only through the K9 Model Router.
-
-The shared services are drawn down the side because they are not a single step: they work across the layers, from the Router
-to the Agents.
+In both diagrams the shared services are down the side because they are not a single step: they work at every layer, whichever
+way you build.
 
 **Simple, open and transparent.** Every layer of K9-AIF is open to see, and the code is open source. The only part you cannot
 see into is the model itself: you see which model was called and why, but not what happens inside it.
