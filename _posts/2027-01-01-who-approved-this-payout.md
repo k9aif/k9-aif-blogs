@@ -12,7 +12,7 @@ LangGraph. Each team chose well. Then an auditor asks: "Who approved this payout
 There may be three answers, in three places, in three formats.
 
 Today's agent frameworks are strong. They bring tools, multi-agent workflows, guardrails and tracing, and each one gives
-them to the agents built with it. The auditor's question is about all the agents at once. That is a different level, and
+them mainly to the agents built with it. The auditor's question is about all the agents at once. That is a different level, and
 it is the one an enterprise should not overlook.
 
 **My view: use the agent frameworks you like best, and keep the policies, the approvals and the record one level up.**
@@ -53,7 +53,7 @@ The rule and the approval belong to K9-AIF, not to the agent. Whichever framewor
 
 Zero Trust, signed identity and the record are switched on in configuration; they are not on by default.
 
-> These frameworks have their own guardrails, approvals and tracing, and some vendors now offer governance across frameworks
+> Agent frameworks have their own guardrails, approvals and tracing, and some vendors now offer governance across frameworks
 > too. K9-AIF brings policy, signed identity, human review, business rules and the audit record together in one open-source
 > framework, with your choice of agent framework underneath.
 {: .callout}
@@ -67,7 +67,7 @@ audit department.
 
 Each framework plugs in through an adapter. The adapter takes the place of an Orchestrator in K9-AIF, so the Router sends
 it work as it would to any other. The dashed boxes are frameworks with no adapter in K9-AIF yet.
-In the code the four adapters are `K9ClaudeAgentSDKAdapter`, `K9OpenAIAgentsAdapter`, `K9PerplexityAgentAdapter` and
+In the code the four adapters shown here are `K9ClaudeAgentSDKAdapter`, `K9OpenAIAgentsAdapter`, `K9PerplexityAgentAdapter` and
 `K9LangGraphAdapter`.
 
 Which models you can use depends on the framework: the Claude Agent SDK runs Claude models, and the others can use several
