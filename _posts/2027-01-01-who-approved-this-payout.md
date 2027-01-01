@@ -61,7 +61,7 @@ Zero Trust, signed identity and the record are switched on in configuration; the
 If your teams already use an agent framework, none of this replaces it. The two work together, the way a bank needs its
 payment systems and its audit department.
 
-## Where it sits
+## The enterprise framework, along with your agent frameworks
 
 ![A request enters K9-AIF through the Router and reaches each agent framework through an adapter; the shared enterprise services work at every layer; the models are below the frameworks](../assets/images/blogs/enterprise_agent_frameworks.png?v=7)
 
